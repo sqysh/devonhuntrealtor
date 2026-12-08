@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import {
   FEATURED_TOWNS,
   TOWNS_BY_REGION,
 } from "@/app/(public)/areas/_constants/areas.constants";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/areas",
+  title: "North Shore Areas Served",
+  description:
+    "Devon Hunt works with buyers and sellers in Marblehead, Swampscott, Salem, Beverly, Lynn, Peabody, Danvers, Melrose, and towns across the North Shore, Cape Ann, and the Merrimack Valley.",
+});
 
 export default function Areas() {
   return (

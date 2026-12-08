@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Star } from "lucide-react";
 import Picture from "@/components/_shared/Picture";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import { getTestimonials } from "@/lib/actions/public/testimonials/getTestimonials";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/testimonials",
+  title: "Client Testimonials",
+  description:
+    "Reviews from buyers, sellers, and renters who worked with Devon Hunt, a North Shore Realtor\u00AE with The Proper Nest Real Estate in Marblehead, MA.",
+});
 
 const initials = (name: string) =>
   name

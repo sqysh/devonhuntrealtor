@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Picture from "@/components/_shared/Picture";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import Acknowledgements from "../(home)/_components/Acknowledgements";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "About Devon Hunt",
+  description:
+    "Meet Devon Hunt, a Marblehead-based Realtor\u00AE and Accredited Buyer's Representative (ABR\u00AE) with The Proper Nest Real Estate, serving 150+ clients on the North Shore since 2020.",
+});
 
 const atAGlance = [
   {

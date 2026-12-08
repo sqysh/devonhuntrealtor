@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import Picture from "@/components/_shared/Picture";
 import { SERVICES } from "@/app/(public)/services/_constants/services.constants";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
+  title: "Buying, Selling & Renting on the North Shore",
+  description:
+    "Devon Hunt helps clients buy, sell, and rent homes in Marblehead, Swampscott, Salem, Beverly, and across the North Shore of Boston, with ABR\u00AE-certified buyer representation.",
+});
 
 export default function ServicesPage() {
   return (

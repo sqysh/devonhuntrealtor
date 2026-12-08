@@ -21,11 +21,6 @@ export const siteMetadata: Metadata = {
   publisher: "The Proper Nest Real Estate",
   category: "real estate",
 
-  // Lighthouse SEO wants a self-referencing canonical on every page.
-  alternates: {
-    canonical: "/",
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -65,6 +60,52 @@ export const siteMetadata: Metadata = {
 
   other: { "fb:app_id": "583844026116727" },
 };
+
+/**
+ * Per-page metadata. Each page needs its own canonical and og:url; a
+ * canonical set here in the root would be inherited by every page and
+ * tell search engines they're all copies of the home page.
+ *
+ * openGraph is replaced, not merged, when a page sets it, so the shared
+ * fields are spread back in. That also drops the app/opengraph-image.jpg
+ * and app/twitter-image.jpg file conventions, so the images are named here.
+ */
+const SHARE_IMAGE = {
+  width: 1200,
+  height: 630,
+  alt: "Devon Hunt, Massachusetts Realtor\u00AE",
+};
+
+export function pageMetadata({
+  path,
+  title,
+  description,
+}: {
+  path: string;
+  title?: string;
+  description: string;
+}): Metadata {
+  const ogTitle = title ? `${title} — ${NAME}, MA Realtor\u00AE` : TITLE;
+
+  return {
+    ...(title && { title }),
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      ...siteMetadata.openGraph,
+      url: `${SITE_URL}${path === "/" ? "" : path}`,
+      title: ogTitle,
+      description,
+      images: [{ url: "/opengraph-image.jpg", ...SHARE_IMAGE }],
+    },
+    twitter: {
+      ...siteMetadata.twitter,
+      title: ogTitle,
+      description,
+      images: [{ url: "/twitter-image.jpg", ...SHARE_IMAGE }],
+    },
+  };
+}
 
 /**
  * themeColor and colorScheme belong on `viewport`, not `metadata` —
