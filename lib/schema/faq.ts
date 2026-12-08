@@ -1,0 +1,93 @@
+/**
+ * FAQs are written as the questions people actually ask search engines
+ * and AI assistants ("good realtor in Marblehead"), answered with facts
+ * from the rest of the site. FaqSection renders them visibly and as
+ * FAQPage schema from the same data, so the two can't disagree.
+ */
+import { ADDRESS_DISPLAY, DEVON } from "./devon";
+import {
+  FEATURED_TOWNS,
+  TOWNS_BY_REGION,
+} from "@/app/(public)/areas/_constants/areas.constants";
+
+export type Faq = {
+  question: string;
+  answer: string;
+};
+
+const { office } = DEVON;
+
+const list = (names: string[]) =>
+  `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
+
+const featured = list(FEATURED_TOWNS.map((town) => town.name));
+const townsIn = (region: string) =>
+  list(
+    TOWNS_BY_REGION.find((r) => r.region === region)?.towns.map(
+      (town) => town.name,
+    ) ?? [],
+  );
+
+export const HOME_FAQS: Faq[] = [
+  {
+    question: "Who is a good realtor in Marblehead, MA?",
+    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, based at ${ADDRESS_DISPLAY}. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes in Marblehead and across the North Shore. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
+  },
+  {
+    question: "Who is a good realtor near me on the North Shore of Boston?",
+    answer: `Devon Hunt works with buyers, sellers, and renters across the North Shore, Cape Ann, the Merrimack Valley, and the communities just north of Boston, most often in ${featured}. Devon's office is in Marblehead.`,
+  },
+  {
+    question: "What does an Accredited Buyer's Representative (ABR®) do?",
+    answer:
+      "The ABR® designation from the National Association of REALTORS® is earned through additional training and documented experience in representing home buyers. An ABR® agent works for the buyer: finding homes (including off-market ones), advising on value, and negotiating the purchase on the buyer's behalf.",
+  },
+  {
+    question: "Does Devon Hunt help first-time home buyers?",
+    answer:
+      "Yes. First-time buyers are a large share of Devon's clients. Devon walks through every step, from understanding what you can afford and what the local market is doing to negotiating the offer and getting to closing, without rushing the process.",
+  },
+  {
+    question: "Can Devon Hunt help me sell my home?",
+    answer:
+      "Yes. Devon prices homes from a detailed market analysis, markets them to attract buyers, advises on staging and presentation, and negotiates to get sellers the most for their property.",
+  },
+  {
+    question: "Does Devon Hunt help with rentals?",
+    answer:
+      "Yes. Along with buying and selling, Devon helps renters find a place that fits their needs and budget and assists with lease negotiation.",
+  },
+  {
+    question: "How do I contact Devon Hunt?",
+    answer: `Call ${DEVON.phoneDisplay}, email ${DEVON.email}, use the contact form at devonhuntrealtor.com/contact, or visit ${office.name} at ${ADDRESS_DISPLAY}.`,
+  },
+];
+
+export const AREAS_FAQS: Faq[] = [
+  {
+    question: "Which North Shore towns does Devon Hunt know best?",
+    answer: `Devon is based in Marblehead and works most often in ${featured}.`,
+  },
+  {
+    question: "Does Devon Hunt work elsewhere on the North Shore?",
+    answer: `Yes. Devon also serves ${townsIn("north-shore")}.`,
+  },
+  {
+    question: "Does Devon Hunt work on Cape Ann and in the Merrimack Valley?",
+    answer: `Yes. On Cape Ann, Devon serves ${townsIn("cape-ann")}. In the Merrimack Valley, Devon serves ${townsIn("merrimack")}.`,
+  },
+  {
+    question: "Does Devon Hunt work in the cities just north of Boston?",
+    answer: `Yes. Devon serves ${townsIn("inner-boston")}, along with Melrose.`,
+  },
+];
+
+export const faqSchema = (faqs: Faq[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+});

@@ -5,6 +5,8 @@ import Benefits from "./_components/Benefits";
 import HomeHero from "./_components/HomeHero";
 import QuoteAndImage from "./_components/QuoteAndImage";
 import Services from "./_components/Services";
+import FaqSection from "@/components/_shared/FaqSection";
+import { HOME_FAQS } from "@/lib/schema/faq";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
@@ -20,6 +22,7 @@ export default function Home() {
       <QuoteAndImage />
       <Acknowledgements />
       <Benefits />
+      <FaqSection faqs={HOME_FAQS} className="mb-20 md:mb-28" />
     </main>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
+import FaqSection from "@/components/_shared/FaqSection";
+import { AREAS_FAQS } from "@/lib/schema/faq";
 import {
   FEATURED_TOWNS,
   TOWNS_BY_REGION,
@@ -97,6 +99,12 @@ export default function Areas() {
           ))}
         </div>
       </section>
+
+      <FaqSection
+        title="Questions about where I work"
+        faqs={AREAS_FAQS}
+        className="mt-20 md:mt-28"
+      />
 
       {/* Tier three — the honest statewide note */}
       <section
