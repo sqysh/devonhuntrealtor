@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
+import Link from "next/link";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import FaqSection from "@/components/_shared/FaqSection";
 import { AREAS_FAQS } from "@/lib/schema/faq";
@@ -7,6 +8,7 @@ import {
   FEATURED_TOWNS,
   TOWNS_BY_REGION,
 } from "@/app/(public)/areas/_constants/areas.constants";
+import { townPath } from "@/app/(public)/[town]/_constants/town-guides.constants";
 
 export const metadata: Metadata = pageMetadata({
   path: "/areas",
@@ -55,7 +57,12 @@ export default function Areas() {
               className="grid grid-cols-1 gap-2 border-t border-border py-6 md:grid-cols-12 md:gap-8 md:py-7"
             >
               <h3 className="text-xl font-medium uppercase leading-tight tracking-tight text-foreground md:col-span-4 lg:text-2xl">
-                {town.name}
+                <Link
+                  href={townPath(town.slug)}
+                  className="rounded-control underline decoration-rule decoration-2 underline-offset-[6px] transition-colors duration-200 hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  {town.name}
+                </Link>
               </h3>
               {town.blurb && (
                 <p className="max-w-[68ch] text-sm leading-relaxed text-muted-foreground md:col-span-8">

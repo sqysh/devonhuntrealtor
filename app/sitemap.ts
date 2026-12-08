@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { TOWN_PAGES } from "@/app/(public)/[town]/_constants/town-guides.constants";
 
 const BASE_URL = "https://www.devonhuntrealtor.com";
 
@@ -12,15 +13,21 @@ const routes = [
 ] as const;
 
 /**
- * app/sitemap.ts — served at /sitemap.xml.
- *
- * Make this `async` when town pages exist and pull the slugs from
- * areasData so the sitemap can't drift from what's actually routable.
+ * app/sitemap.ts — served at /sitemap.xml. Town pages come from the same
+ * list that generates their routes, so the sitemap can't drift from
+ * what's actually routable.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return routes.map(({ path, changeFrequency, priority }) => ({
+  return [
+    ...routes,
+    ...TOWN_PAGES.map(({ path }) => ({
+      path,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ].map(({ path, changeFrequency, priority }) => ({
     url: `${BASE_URL}${path}`,
     lastModified,
     changeFrequency,

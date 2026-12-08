@@ -18,7 +18,9 @@ export type Faq = {
 const { office } = DEVON;
 
 const list = (names: string[]) =>
-  `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
+  names.length < 3
+    ? names.join(" and ")
+    : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 
 const featured = list(FEATURED_TOWNS.map((town) => town.name));
 const townsIn = (region: string) =>
@@ -91,3 +93,27 @@ export const faqSchema = (faqs: Faq[]) => ({
     acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 });
+
+/** Town pages ask the realtor questions; the page body covers the town. */
+export const townFaqs = ({
+  name,
+  slug,
+  guide,
+}: {
+  name: string;
+  slug: string;
+  guide: { nearby: string[] };
+}): Faq[] => [
+  {
+    question: `Who is a good realtor in ${name}, MA?`,
+    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, ${slug === "marblehead" ? `based at ${ADDRESS_DISPLAY}` : "based in Marblehead"}. Devon has helped more than 150 clients buy, sell, and rent homes in ${name} and across the North Shore since ${DEVON.practicingSince}.`,
+  },
+  {
+    question: `Can Devon Hunt help me buy or sell a home in ${name}?`,
+    answer: `Yes. Devon represents buyers, sellers, and renters in ${name}, from pricing and market analysis to negotiation and closing. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
+  },
+  {
+    question: `What towns near ${name} does Devon Hunt serve?`,
+    answer: `Along with ${name}, Devon works in ${list(guide.nearby)}, and in more than 40 towns across the North Shore, Cape Ann, the Merrimack Valley, and just north of Boston.`,
+  },
+];
