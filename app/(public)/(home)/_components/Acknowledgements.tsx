@@ -12,7 +12,7 @@ const acknowledgements: Acknowledgement[] = [
     icon: Crown,
     label: `${new Date().getFullYear() - 2020}+ years of experience`,
   },
-  { icon: Users, label: "100+ satisfied clients" },
+  { icon: Users, label: "150+ satisfied clients" },
   { icon: Map, label: "Serving all of Massachusetts" },
   { icon: Star, label: "Multiple five star ratings" },
 ];

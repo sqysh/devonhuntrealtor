@@ -39,8 +39,8 @@ export const SOCIAL_PROFILES = {
 
 /**
  * Profiles that confirm these are the same person across the web (schema.org
- * sameAs). Add Devon's Google Business Profile, Zillow, Realtor.com, Homes.com,
- * and LinkedIn URLs here as they're confirmed.
+ * sameAs). Add Devon's Zillow, Realtor.com, Homes.com, and LinkedIn URLs
+ * here as they're confirmed.
  */
 export const DEVON_PROFILES: string[] = [
   SOCIAL_PROFILES.facebook,
