@@ -19,6 +19,7 @@ export const DEVON = {
   office: {
     id: `${SITE_URL}/#the-proper-nest`,
     name: "The Proper Nest Real Estate",
+    url: "https://www.thepropernest.com",
     streetAddress: "257 Washington St #3",
     addressLocality: "Marblehead",
     addressRegion: "MA",
@@ -37,12 +38,28 @@ export const SOCIAL_PROFILES = {
   instagram: "https://www.instagram.com/devondhunt/",
 } as const;
 
+export const BROKERAGE_PROFILE =
+  "https://www.thepropernest.com/realestate/agent/devon-hunt/";
+
 /**
- * Profiles that confirm these are the same person across the web (schema.org
- * sameAs). Add Devon's Zillow, Realtor.com, Homes.com, and LinkedIn URLs
- * here as they're confirmed.
+ * Profiles that confirm these are the same person across the web
+ * (schema.org sameAs). Labels are for llms.txt and anywhere else they're
+ * listed by name.
  */
-export const DEVON_PROFILES: string[] = [
-  SOCIAL_PROFILES.facebook,
-  SOCIAL_PROFILES.instagram,
-];
+export const PROFILE_LINKS = [
+  { label: "The Proper Nest agent page", url: BROKERAGE_PROFILE },
+  { label: "Zillow", url: "https://www.zillow.com/profile/Dhunt%20Realtor" },
+  {
+    label: "Realtor.com",
+    url: "https://www.realtor.com/realestateagents/610cd8c0b29a2300120b3425",
+  },
+  {
+    label: "Homes.com",
+    url: "https://www.homes.com/real-estate-agents/devon-hatch/e32r88p/",
+  },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/dhuntma" },
+  { label: "Facebook", url: SOCIAL_PROFILES.facebook },
+  { label: "Instagram", url: SOCIAL_PROFILES.instagram },
+] as const;
+
+export const DEVON_PROFILES: string[] = PROFILE_LINKS.map(({ url }) => url);

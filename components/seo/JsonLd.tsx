@@ -73,6 +73,7 @@ const schema = {
       "@type": "RealEstateOffice",
       "@id": office.id,
       name: office.name,
+      url: office.url,
       address,
       telephone: DEVON.phone,
       employee: { "@id": DEVON.id },
