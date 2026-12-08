@@ -8,8 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // The routes the Header and Footer already render nothing for.
-      disallow: ["/admin/", "/auth/", "/api/"],
+      disallow: ["/api/"],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,

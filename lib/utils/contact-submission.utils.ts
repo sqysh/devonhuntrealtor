@@ -144,6 +144,34 @@ export function checkSubmission(input: {
   return { spam: false };
 }
 
+/** Plain-English versions of the reasons checkSubmission and BotID give. */
+export function describeFlag(reason: string): string {
+  const split = reason.indexOf(":");
+  const kind = split === -1 ? reason : reason.slice(0, split);
+  const detail = split === -1 ? "" : reason.slice(split + 1);
+
+  switch (kind) {
+    case "no-timing-token":
+      return "Sent without loading the contact page first";
+    case "sms-gateway":
+      return `Email is a text-message gateway (${detail})`;
+    case "disposable":
+      return `Disposable email address (${detail})`;
+    case "phone-digits":
+      return `Phone number has ${detail} digits`;
+    case "generated-text":
+      return `The ${detail} field looks machine-generated`;
+    case "message-single-token":
+      return "Message is a single word or token";
+    case "links":
+      return `Message contains ${detail} links`;
+    case "botid":
+      return "Vercel BotID identified a bot";
+    default:
+      return reason;
+  }
+}
+
 /**
  * Returns an empty string rather than throwing when the secret is
  * missing. Throwing here 500s the whole contact page, which is a far
@@ -164,8 +192,7 @@ export function mintFormToken(): string {
 const MAX_AGE_MS = 1000 * 60 * 60 * 2;
 
 export type TokenCheck =
-  | { valid: true; elapsedMs: number }
-  | { valid: false; reason: string };
+  { valid: true; elapsedMs: number } | { valid: false; reason: string };
 
 export function verifyFormToken(token?: string): TokenCheck {
   if (!SECRET) return { valid: false, reason: "no-secret" };

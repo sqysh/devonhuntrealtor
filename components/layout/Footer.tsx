@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { House, Mail, Phone } from "lucide-react";
 import Picture from "@/components/_shared/Picture";
 import { IconComponent } from "../_shared/icons/types";
@@ -13,8 +12,6 @@ import {
   MAPS_HREF,
   SOCIAL_PROFILES,
 } from "@/lib/schema/devon";
-
-const CHROMELESS_ROUTES = ["/auth", "/admin"];
 
 const PHONE_DISPLAY = DEVON.phoneDisplay;
 const PHONE_HREF = DEVON.phoneHref;
@@ -49,14 +46,7 @@ const socialMediaIconsData: SocialLink[] = [
 ];
 
 const Footer = () => {
-  const pathname = usePathname();
   const socials = socialMediaIconsData;
-
-  const isChromeless = CHROMELESS_ROUTES.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`),
-  );
-
-  if (isChromeless) return null;
 
   return (
     <footer className="w-full bg-surface-sunken">

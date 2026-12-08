@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { Star } from "lucide-react";
 import Picture from "@/components/_shared/Picture";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
-import { getTestimonials } from "@/lib/actions/public/testimonials/getTestimonials";
+import { TESTIMONIALS } from "./_constants/testimonials.constants";
 
 export const metadata: Metadata = pageMetadata({
   path: "/testimonials",
@@ -20,9 +20,7 @@ const initials = (name: string) =>
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
 
-export default async function Testimonials() {
-  const testimonials = await getTestimonials();
-
+export default function Testimonials() {
   return (
     <div className="bg-background">
       <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36">
@@ -44,77 +42,68 @@ export default async function Testimonials() {
         aria-label="Client testimonials"
         className="shell border-t border-border pb-20 pt-12 md:pb-28 md:pt-16"
       >
-        {testimonials.length === 0 ? (
-          <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">
-            No testimonials to show just yet. If we&rsquo;ve worked together,
-            I&rsquo;d be glad to hear from you.
-          </p>
-        ) : (
-          <ul className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-2 lg:gap-x-16">
-            {testimonials.map((testimonial) => {
-              const rating = 5;
+        <ul className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-2 lg:gap-x-16">
+          {TESTIMONIALS.map((testimonial) => {
+            const rating = 5;
 
-              return (
-                <li key={testimonial.id}>
-                  <figure className="flex h-full flex-col border-t-2 border-rule pt-7">
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <Star
-                          key={index}
-                          aria-hidden="true"
-                          className={`h-4 w-4 ${
-                            index < rating
-                              ? "fill-current text-amber-500"
-                              : "text-border"
-                          }`}
-                        />
-                      ))}
-                      <span className="sr-only">Rated {rating} out of 5</span>
+            return (
+              <li key={testimonial.name}>
+                <figure className="flex h-full flex-col border-t-2 border-rule pt-7">
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: 5 }, (_, index) => (
+                      <Star
+                        key={index}
+                        aria-hidden="true"
+                        className={`h-4 w-4 ${
+                          index < rating
+                            ? "fill-current text-amber-500"
+                            : "text-border"
+                        }`}
+                      />
+                    ))}
+                    <span className="sr-only">Rated {rating} out of 5</span>
+                  </div>
+
+                  <blockquote className="mt-6 flex-1">
+                    <p className="text-xl font-medium leading-snug tracking-tight text-foreground lg:text-2xl">
+                      {testimonial.title}
+                    </p>
+                    <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted-foreground">
+                      {testimonial.desc}
+                    </p>
+                  </blockquote>
+
+                  <figcaption className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+                    {testimonial.img ? (
+                      <Picture
+                        src={testimonial.img}
+                        alt=""
+                        className="h-12 w-12 shrink-0 rounded-full object-cover"
+                        priority={false}
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-subtle text-sm font-bold tracking-wide text-rule"
+                      >
+                        {initials(testimonial.name)}
+                      </span>
+                    )}
+
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-foreground">
+                        {testimonial.name}
+                      </p>
+                      <p className="truncate text-sm text-subtle-foreground">
+                        {testimonial.type}
+                      </p>
                     </div>
-
-                    <blockquote className="mt-6 flex-1">
-                      <p className="text-xl font-medium leading-snug tracking-tight text-foreground lg:text-2xl">
-                        {testimonial.title}
-                      </p>
-                      <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted-foreground">
-                        {testimonial.desc}
-                      </p>
-                    </blockquote>
-
-                    <figcaption className="mt-8 flex items-center gap-4 border-t border-border pt-6">
-                      {testimonial.img ? (
-                        <Picture
-                          src={testimonial.img}
-                          alt=""
-                          className="h-12 w-12 shrink-0 rounded-full object-cover"
-                          priority={false}
-                        />
-                      ) : (
-                        <span
-                          aria-hidden="true"
-                          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-subtle text-sm font-bold tracking-wide text-rule"
-                        >
-                          {initials(testimonial.name ?? "Unknown")}
-                        </span>
-                      )}
-
-                      <div className="min-w-0">
-                        <p className="truncate font-semibold text-foreground">
-                          {testimonial.name}
-                        </p>
-                        {testimonial.type && (
-                          <p className="truncate text-sm text-subtle-foreground">
-                            {testimonial.type}
-                          </p>
-                        )}
-                      </div>
-                    </figcaption>
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                  </figcaption>
+                </figure>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section

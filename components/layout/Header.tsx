@@ -20,9 +20,6 @@ type HeaderLink = {
   active: boolean;
 };
 
-/** Routes that render without the marketing chrome. */
-const CHROMELESS_ROUTES = ["/auth", "/admin"];
-
 const Header = () => {
   const path = usePathname();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
@@ -42,12 +39,6 @@ const Header = () => {
     setIsMobileNavOpen(false);
     toggleRef.current?.focus();
   }, []);
-
-  const isChromeless = CHROMELESS_ROUTES.some(
-    (route) => path === route || path.startsWith(`${route}/`),
-  );
-
-  if (isChromeless) return null;
 
   const links = headerLinkData(path) as HeaderLink[];
   const activePath = links.find((link) => link.active)?.path ?? null;

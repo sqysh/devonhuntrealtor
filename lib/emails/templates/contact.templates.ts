@@ -183,7 +183,7 @@ ${brandLabel("The Proper Nest Real Estate", BORDER)}
    ──────────────────────────────────────────────────────────────────────── */
 
 export const contactNotificationTemplate = ({
-  id,
+  flagged,
   name,
   email,
   phone,
@@ -198,7 +198,8 @@ export const contactNotificationTemplate = ({
   geoCity,
   geoRegion,
 }: {
-  id?: number | null;
+  /** Why the spam filter flagged it, in plain English. */
+  flagged?: string | null;
   name?: string | null;
   email?: string | null;
   phone?: string | null;
@@ -236,7 +237,17 @@ ${brandLabel("New contact form submission", PINK)}
         submittedAt ? ` on ${esc(submittedAt)}` : ""
       }.
     </p>
-
+${
+  flagged
+    ? `
+    <div style="margin-bottom: 36px; padding: 16px; background: ${WELL}; border: 1px solid ${BORDER}; border-left: 3px solid ${PINK};">
+      <p style="margin: 0; color: ${INK}; font-size: 14px; line-height: 1.7;">
+        <strong>Possible spam:</strong> ${esc(flagged)}. It's here in case
+        it's a real person. They weren't sent a confirmation email.
+      </p>
+    </div>`
+    : ""
+}
     <div style="margin-bottom: 36px; border: 1px solid ${BORDER};">
       <div style="padding: 12px 16px; border-bottom: 1px solid ${BORDER}; background: ${WELL};">
         <p style="margin: 0; font-size: 12px; font-family: ${MONO}; color: ${MUTED};">
@@ -296,7 +307,6 @@ ${row("Best time", contactTime ? esc(contactTime) : null)}
     <div style="margin: 40px 0; height: 1px; background: ${BORDER};"></div>
 
     <table style="width: 100%; border-collapse: collapse;">
-${row("Record", id ? `#${esc(id)}` : null, true)}
 ${row("Location", location ? esc(location) : null)}
 ${row("Client", client ? esc(client) : null)}
     </table>

@@ -1,16 +1,15 @@
 import "server-only";
-import { LogLevel } from "@prisma/client";
-import prisma from "@/prisma/client";
 import type { RequestDetails } from "@/lib/utils/_log.server.utils";
 
 /**
- * Deliberately NOT a "use server" action.
+ * Deliberately NOT a "use server" action: every caller is already
+ * server-side, so there's no reason to publish it as an endpoint.
  *
- * Marking this "use server" would publish it as an HTTP endpoint, and a
- * log writer that anyone can POST to is an open invitation to fill the
- * database. Every caller here is already server-side, so a plain
- * server-only function is both safer and one less round trip.
+ * Logs go to stdout as one JSON line each, which Vercel's runtime logs
+ * keep and make searchable by level and text.
  */
+
+export type LogLevel = "INFO" | "WARN" | "ERROR";
 
 export type CreateLogInput = {
   level?: LogLevel;
@@ -26,45 +25,35 @@ export type CreateLogInput = {
   >;
 };
 
-/**
- * Never throws and never rejects. Logging must not be able to break the
- * operation it is recording, so failures fall back to the console and
- * the caller carries on.
- */
-export async function createLog({
-  level = LogLevel.INFO,
+const WRITERS = {
+  INFO: console.info,
+  WARN: console.warn,
+  ERROR: console.error,
+} as const;
+
+/** Never throws, so logging can't break the operation it records. */
+export function createLog({
+  level = "INFO",
   event,
   message,
   context,
   actor,
   request,
-}: CreateLogInput): Promise<void> {
+}: CreateLogInput): void {
   try {
-    await prisma.log.create({
-      data: {
-        level,
-        event,
-        message,
-        context: context ? (context as object) : undefined,
-        actor: actor ?? null,
-        ip: request?.ip ?? null,
-        device: request?.device ?? null,
-        browser: request?.browser ?? null,
-        os: request?.os ?? null,
-        geoCity: request?.geoCity ?? null,
-        geoRegion: request?.geoRegion ?? null,
-      },
-    });
-  } catch (error) {
-    console.error("[createLog] failed", { event, message, error });
+    WRITERS[level](
+      JSON.stringify({ level, event, message, actor, context, request }),
+    );
+  } catch {
+    console.error(`[createLog] ${event}: ${message}`);
   }
 }
 
 export const logInfo = (input: Omit<CreateLogInput, "level">) =>
-  createLog({ ...input, level: LogLevel.INFO });
+  createLog({ ...input, level: "INFO" });
 
 export const logWarn = (input: Omit<CreateLogInput, "level">) =>
-  createLog({ ...input, level: LogLevel.WARN });
+  createLog({ ...input, level: "WARN" });
 
 export const logError = (input: Omit<CreateLogInput, "level">) =>
-  createLog({ ...input, level: LogLevel.ERROR });
+  createLog({ ...input, level: "ERROR" });
