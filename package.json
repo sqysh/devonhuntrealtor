@@ -13,6 +13,7 @@
     "@auth/core": "^0.41.1",
     "@auth/prisma-adapter": "^2.10.0",
     "@prisma/client": "^5.22.0",
+    "botid": "^1.5.14",
     "firebase": "^11.9.1",
     "framer-motion": "^12.4.3",
     "lucide-react": "^0.511.0",

@@ -10,6 +10,7 @@ import { getRequestDetails } from "@/lib/utils/_log.server.utils";
 import { logError, logInfo, logWarn } from "@/lib/actions/log/createLog";
 import prisma from "@/prisma/client";
 import { after } from "next/server";
+import { checkBotId } from "botid/server";
 import {
   checkSubmission,
   verifyFormToken,
@@ -71,8 +72,13 @@ export async function createContact(
       return { ok: true, id: -1 };
     }
 
-    const flagged = verdict.spam;
-    const flagReason = verdict.spam ? verdict.reason : null;
+    // Vercel BotID gets the same treatment as the heuristics: a bot
+    // verdict flags the row for review rather than dropping it. Always
+    // human in local development.
+    const botId = verdict.spam ? null : await checkBotId();
+
+    const flagged = verdict.spam || Boolean(botId?.isBot);
+    const flagReason = verdict.spam ? verdict.reason : flagged ? "botid" : null;
 
     const contact = await prisma.contact.create({
       data: {
