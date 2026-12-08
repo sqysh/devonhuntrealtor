@@ -14,7 +14,7 @@ import {
   SOCIAL_PROFILES,
 } from "@/lib/schema/devon";
 
-const CHROMELESS_ROUTES = ["/auth", "/admin", "/birthday"];
+const CHROMELESS_ROUTES = ["/auth", "/admin"];
 
 const PHONE_DISPLAY = DEVON.phoneDisplay;
 const PHONE_HREF = DEVON.phoneHref;
