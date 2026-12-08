@@ -7,14 +7,19 @@ import Picture from "@/components/_shared/Picture";
 import { IconComponent } from "../_shared/icons/types";
 import FacebookIcon from "../_shared/icons/FacebookIcon";
 import InstagramIcon from "../_shared/icons/InstagramIcon";
+import {
+  ADDRESS_DISPLAY,
+  DEVON,
+  MAPS_HREF,
+  SOCIAL_PROFILES,
+} from "@/lib/schema/devon";
 
 const CHROMELESS_ROUTES = ["/auth", "/admin", "/birthday"];
 
-const PHONE_DISPLAY = "+1 (978) 818 5303";
-const PHONE_HREF = "tel:+19788185303";
-const EMAIL = "devon@thepropernest.com";
-const ADDRESS = "257 Washington St #3, Marblehead, MA 01945";
-const MAPS_HREF = `https://maps.google.com/?q=${encodeURIComponent(ADDRESS)}`;
+const PHONE_DISPLAY = DEVON.phoneDisplay;
+const PHONE_HREF = DEVON.phoneHref;
+const EMAIL = DEVON.email;
+const ADDRESS = ADDRESS_DISPLAY;
 
 const SQYSH_HREF =
   "https://www.sqysh.com/?utm_source=devonhuntrealtor&utm_medium=referral&utm_campaign=client_footer&utm_content=text_link";
@@ -32,12 +37,12 @@ type SocialLink = {
 
 const socialMediaIconsData: SocialLink[] = [
   {
-    linkKey: "https://www.facebook.com/devondhunt",
+    linkKey: SOCIAL_PROFILES.facebook,
     icon: FacebookIcon,
     label: "Devon Hunt on Facebook",
   },
   {
-    linkKey: "https://www.instagram.com/devondhunt/",
+    linkKey: SOCIAL_PROFILES.instagram,
     icon: InstagramIcon,
     label: "Devon Hunt on Instagram",
   },

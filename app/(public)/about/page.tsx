@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/metadata";
 import Picture from "@/components/_shared/Picture";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import Acknowledgements from "../(home)/_components/Acknowledgements";
+import JsonLd from "@/components/seo/JsonLd";
+import { DEVON, SITE_URL } from "@/lib/schema/devon";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -24,9 +26,19 @@ const atAGlance = [
   { label: "Off the clock", value: "Drummer" },
 ];
 
+// Marks this as Devon's official profile page; mainEntity points at the
+// agent node rendered in the root layout.
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/about`,
+  mainEntity: { "@id": DEVON.id },
+};
+
 export default function AboutPage() {
   return (
     <div className="bg-background">
+      <JsonLd schema={profilePageSchema} />
       <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36">
         <p className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
           About

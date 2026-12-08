@@ -8,6 +8,7 @@ import { ContactFormState } from "./_types/contact.types";
 import { reducer } from "./_lib/contact.reducer";
 import { validate } from "./_lib/contact.validation";
 import { createContact } from "@/lib/actions/public/contact/createContact";
+import { ADDRESS_DISPLAY, DEVON, MAPS_HREF } from "@/lib/schema/devon";
 
 const INITIAL_FIELDS: ContactFormState = {
   name: "",
@@ -20,11 +21,10 @@ const INITIAL_FIELDS: ContactFormState = {
   website: "",
 };
 
-const PHONE_DISPLAY = "+1 (978) 818 5303";
-const PHONE_HREF = "tel:+19788185303";
-const EMAIL = "devon@thepropernest.com";
-const ADDRESS = "257 Washington St #3, Marblehead, MA 01945";
-const MAPS_HREF = `https://maps.google.com/?q=${encodeURIComponent(ADDRESS)}`;
+const PHONE_DISPLAY = DEVON.phoneDisplay;
+const PHONE_HREF = DEVON.phoneHref;
+const EMAIL = DEVON.email;
+const ADDRESS = ADDRESS_DISPLAY;
 
 const directLink =
   "inline-flex min-h-11 min-w-0 items-center gap-3 rounded-control text-sm font-semibold text-foreground transition-colors duration-200 hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";

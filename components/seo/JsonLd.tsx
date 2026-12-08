@@ -1,46 +1,104 @@
 /**
  * Not a Lighthouse audit, but it's what turns a good SEO score into
- * actual rich results. Render once in app/layout.tsx inside <body>.
+ * actual rich results, and it's what AI assistants read to learn who
+ * Devon is and where Devon works. Render once in app/layout.tsx inside
+ * <body>. Pages add their own nodes (ProfilePage, FAQPage) that point
+ * back here by @id.
  */
-const SITE_URL = "https://www.devonhuntrealtor.com";
+import { DEVON, DEVON_PROFILES, SITE_URL, MAPS_HREF } from "@/lib/schema/devon";
+import { ALL_TOWNS } from "@/app/(public)/areas/_constants/areas.constants";
+
+const { office } = DEVON;
+
+const address = {
+  "@type": "PostalAddress",
+  streetAddress: office.streetAddress,
+  addressLocality: office.addressLocality,
+  addressRegion: office.addressRegion,
+  postalCode: office.postalCode,
+  addressCountry: office.addressCountry,
+};
+
+const areaServed = ALL_TOWNS.map((town) => ({
+  "@type": "City",
+  name: `${town.name}, MA`,
+  containedInPlace: { "@type": "State", name: "Massachusetts" },
+}));
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "@id": `${SITE_URL}/#agent`,
-  name: "Devon Hunt",
-  jobTitle: "Realtor\u00AE, Accredited Buyer's Representative (ABR\u00AE)",
-  url: SITE_URL,
-  image: `${SITE_URL}/og-image.jpg`,
-  telephone: "+1-978-818-5303",
-  email: "devon@thepropernest.com",
-  parentOrganization: {
-    "@type": "RealEstateAgent",
-    name: "The Proper Nest Real Estate",
-  },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "257 Washington St #3",
-    addressLocality: "Marblehead",
-    addressRegion: "MA",
-    postalCode: "01945",
-    addressCountry: "US",
-  },
-  areaServed: {
-    "@type": "State",
-    name: "Massachusetts",
-  },
-  sameAs: [
-    "https://www.facebook.com/devondhunt",
-    "https://www.instagram.com/devondhunt/",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": DEVON.id,
+      name: DEVON.name,
+      jobTitle: DEVON.jobTitle,
+      description: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters across the North Shore of Boston, Cape Ann, and the Merrimack Valley since ${DEVON.practicingSince}.`,
+      url: SITE_URL,
+      image: DEVON.image,
+      telephone: DEVON.phone,
+      email: DEVON.email,
+      address,
+      hasMap: MAPS_HREF,
+      areaServed,
+      worksFor: { "@id": office.id },
+      knowsAbout: [
+        "North Shore Massachusetts real estate",
+        "Marblehead real estate",
+        "Buyer representation",
+        "First-time home buyers",
+        "Home selling",
+        "Rentals",
+      ],
+      knowsLanguage: "English",
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Accredited Buyer's Representative (ABR®)",
+          credentialCategory: "certification",
+          recognizedBy: {
+            "@type": "Organization",
+            name: "National Association of REALTORS\u00AE",
+          },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Massachusetts Real Estate License",
+          credentialCategory: "professional license",
+        },
+      ],
+      sameAs: DEVON_PROFILES,
+    },
+    {
+      "@type": "RealEstateOffice",
+      "@id": office.id,
+      name: office.name,
+      address,
+      telephone: DEVON.phone,
+      employee: { "@id": DEVON.id },
+    },
+    {
+      // Tells Google what to call the site in search results.
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Devon Hunt — MA Realtor®",
+      alternateName: ["Devon Hunt Realtor", "devonhuntrealtor.com"],
+      url: SITE_URL,
+      publisher: { "@id": DEVON.id },
+    },
   ],
 };
 
-export default function JsonLd() {
+/** JSON.stringify doesn't escape `<`, so a stray `</script>` could end the tag. */
+export const toJsonLd = (data: unknown) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
+
+/** With no props it renders the site-wide graph; pages pass their own node. */
+export default function JsonLd({ schema: data = schema }: { schema?: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: toJsonLd(data) }}
     />
   );
 }

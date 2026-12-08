@@ -147,3 +147,9 @@ export const TOWNS_BY_REGION = regionOrder.map((region) => ({
   label: regionLabels[region],
   towns: towns.filter((town) => town.region === region && !town.featured),
 }));
+
+/** Every town, featured first — feeds areaServed in the JSON-LD. */
+export const ALL_TOWNS = [
+  ...FEATURED_TOWNS,
+  ...TOWNS_BY_REGION.flatMap(({ towns }) => towns),
+];
