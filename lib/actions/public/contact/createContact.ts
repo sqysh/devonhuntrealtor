@@ -16,7 +16,6 @@ import { checkBotId } from "botid/server";
 import {
   checkSubmission,
   describeFlag,
-  verifyFormToken,
 } from "@/lib/utils/contact-submission.utils";
 
 export type CreateContactInput = {
@@ -29,7 +28,6 @@ export type CreateContactInput = {
   contactTime?: string;
   /** Honeypot — must be empty. Filled = bot. */
   website?: string;
-  formToken?: string;
 };
 
 export type CreateContactResult = { ok: true } | { ok: false; error: string };
@@ -78,12 +76,7 @@ export async function createContact(
   const req = await getRequestDetails();
 
   try {
-    const token = verifyFormToken(input.formToken);
-
-    const verdict = checkSubmission({
-      ...input,
-      elapsedMs: token.valid ? token.elapsedMs : undefined,
-    });
+    const verdict = checkSubmission(input);
 
     // The honeypot is the only check trusted to discard outright — a
     // filled hidden field has no innocent explanation. Every other
@@ -141,7 +134,7 @@ export async function createContact(
       logError({
         event: "contact.notification.failed",
         message: `Notification email failed: ${notification.error}`,
-        context: { ...input, formToken: undefined, website: undefined },
+        context: { ...input, website: undefined },
         actor: input.email ?? "anonymous",
         request: req,
       });
@@ -164,8 +157,6 @@ export async function createContact(
         flagReason,
         inquiryType: input.inquiryType,
         contactMethod: input.contactMethod,
-        tokenStatus: token.valid ? "valid" : token.reason,
-        elapsedMs: token.valid ? token.elapsedMs : null,
       },
       actor: input.email ?? "anonymous",
       request: req,

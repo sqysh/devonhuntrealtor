@@ -1,10 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
 import "server-only";
-
-const SECRET =
-  process.env.FORM_TOKEN_SECRET ??
-  process.env.AUTH_SECRET ??
-  process.env.NEXTAUTH_SECRET;
 
 /**
  * Heuristics tuned against the submissions actually coming through:
@@ -89,23 +83,14 @@ export function checkSubmission(input: {
   message?: string;
   contactTime?: string;
   website?: string;
-  elapsedMs?: number;
 }): SpamVerdict {
   // 1. Honeypot.
   if (input.website) return { spam: true, reason: "honeypot" };
 
-  // 2. No valid token means the form was never rendered, which points at
-  //    a direct POST to the action. There is no timing floor: any bot
-  //    that can obtain a token can also wait, so a floor only penalises
-  //    fast humans.
-  if (input.elapsedMs === undefined) {
-    return { spam: true, reason: "no-timing-token" };
-  }
-
   const email = input.email?.trim().toLowerCase() ?? "";
   const domain = email.split("@")[1] ?? "";
 
-  // 3. Gateway and disposable addresses.
+  // 2. Gateway and disposable addresses.
   if (GATEWAY_DOMAINS.includes(domain)) {
     return { spam: true, reason: `sms-gateway:${domain}` };
   }
@@ -113,7 +98,7 @@ export function checkSubmission(input: {
     return { spam: true, reason: `disposable:${domain}` };
   }
 
-  // 4. Phone, when given, should have 10 or 11 digits.
+  // 3. Phone, when given, should have 10 or 11 digits.
   if (input.phone) {
     const digits = input.phone.replace(/\D/g, "");
     if (digits.length > 0 && (digits.length < 10 || digits.length > 11)) {
@@ -121,7 +106,7 @@ export function checkSubmission(input: {
     }
   }
 
-  // 5. Generated text. Name is excluded on purpose — see looksGenerated.
+  // 4. Generated text. Name is excluded on purpose — see looksGenerated.
   for (const [field, value] of Object.entries({
     message: input.message,
     contactTime: input.contactTime,
@@ -131,13 +116,13 @@ export function checkSubmission(input: {
     }
   }
 
-  // 6. A real message has whitespace in it.
+  // 5. A real message has whitespace in it.
   const message = input.message?.trim() ?? "";
   if (message.length > 12 && !/\s/.test(message)) {
     return { spam: true, reason: "message-single-token" };
   }
 
-  // 7. Link spam.
+  // 6. Link spam.
   const links = (message.match(/https?:\/\//gi) ?? []).length;
   if (links >= 2) return { spam: true, reason: `links:${links}` };
 
@@ -151,8 +136,6 @@ export function describeFlag(reason: string): string {
   const detail = split === -1 ? "" : reason.slice(split + 1);
 
   switch (kind) {
-    case "no-timing-token":
-      return "Sent without loading the contact page first";
     case "sms-gateway":
       return `Email is a text-message gateway (${detail})`;
     case "disposable":
@@ -170,50 +153,4 @@ export function describeFlag(reason: string): string {
     default:
       return reason;
   }
-}
-
-/**
- * Returns an empty string rather than throwing when the secret is
- * missing. Throwing here 500s the whole contact page, which is a far
- * worse outcome than losing one layer of spam defence.
- */
-export function mintFormToken(): string {
-  if (!SECRET) {
-    console.error("[formToken] no secret set — token checks are disabled");
-    return "";
-  }
-
-  const issued = Date.now().toString();
-  const sig = createHmac("sha256", SECRET).update(issued).digest("hex");
-  return `${issued}.${sig}`;
-}
-
-/** Tokens older than this are stale; a real session won't take longer. */
-const MAX_AGE_MS = 1000 * 60 * 60 * 2;
-
-export type TokenCheck =
-  { valid: true; elapsedMs: number } | { valid: false; reason: string };
-
-export function verifyFormToken(token?: string): TokenCheck {
-  if (!SECRET) return { valid: false, reason: "no-secret" };
-  if (!token) return { valid: false, reason: "missing" };
-
-  const [issued, sig] = token.split(".");
-  if (!issued || !sig) return { valid: false, reason: "malformed" };
-  if (!/^\d+$/.test(issued)) return { valid: false, reason: "bad-timestamp" };
-  if (!/^[0-9a-f]+$/i.test(sig)) return { valid: false, reason: "malformed" };
-
-  const expected = createHmac("sha256", SECRET).update(issued).digest("hex");
-
-  const a = Buffer.from(sig, "hex");
-  const b = Buffer.from(expected, "hex");
-  if (a.length !== b.length || !timingSafeEqual(a, b)) {
-    return { valid: false, reason: "bad-signature" };
-  }
-
-  const elapsedMs = Date.now() - Number(issued);
-  if (elapsedMs < 0) return { valid: false, reason: "future-timestamp" };
-  if (elapsedMs > MAX_AGE_MS) return { valid: false, reason: "expired" };
-
-  return { valid: true, elapsedMs };
 }

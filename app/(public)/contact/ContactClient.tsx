@@ -29,7 +29,7 @@ const ADDRESS = ADDRESS_DISPLAY;
 const directLink =
   "inline-flex min-h-11 min-w-0 items-center gap-3 rounded-control text-sm font-semibold text-foreground transition-colors duration-200 hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
-export default function ContactClient({ formToken }: { formToken: string }) {
+export default function ContactClient() {
   const successRef = useRef<HTMLDivElement>(null);
   const [state, dispatch] = useReducer(reducer, {
     fields: INITIAL_FIELDS,
@@ -75,7 +75,7 @@ export default function ContactClient({ formToken }: { formToken: string }) {
 
       dispatch({ type: "SUBMIT_START" });
 
-      const result = await createContact({ ...state.fields, formToken });
+      const result = await createContact(state.fields);
 
       if (result.ok) {
         dispatch({ type: "SUBMIT_SUCCESS" });
@@ -83,7 +83,7 @@ export default function ContactClient({ formToken }: { formToken: string }) {
         dispatch({ type: "SUBMIT_ERROR", errors: { message: result.error } });
       }
     },
-    [formToken, state.fields],
+    [state.fields],
   );
 
   return (
