@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <div className="bg-background">
-      <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36">
+      <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36 short:pb-8 short:pt-10">
         <p className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
           What I do
           <span aria-hidden="true" className="h-px w-14 bg-rule" />
@@ -31,7 +31,7 @@ export default function ServicesPage() {
       </header>
 
       <div className="shell grid grid-cols-1 gap-y-10 border-t border-border pt-10 lg:grid-cols-12 lg:gap-x-16 lg:pt-16">
-        {/* Persistent index. Horizontal above lg, pinned rail beyond it. */}
+        {/* Persistent index. A wrapping row below lg, pinned rail beyond it. */}
         <nav
           aria-label="Services"
           className="lg:sticky lg:top-28 lg:col-span-3 lg:self-start"
@@ -40,11 +40,11 @@ export default function ServicesPage() {
             Index
           </p>
 
-          <ul className="-mx-4 flex gap-6 overflow-x-auto px-4 pb-2 lg:mx-0 lg:mt-6 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0">
+          <ul className="flex flex-wrap gap-x-6 lg:mt-6 lg:flex-col lg:flex-nowrap lg:gap-0">
             {SERVICES.map((service) => (
               <li
                 key={service.id}
-                className="shrink-0 lg:shrink lg:border-t lg:border-border lg:first:border-t-0"
+                className="lg:border-t lg:border-border lg:first:border-t-0"
               >
                 <Link
                   href={`#${service.id}`}

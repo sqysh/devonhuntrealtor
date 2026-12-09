@@ -116,9 +116,12 @@ const MobileNavigation = ({
 
       <nav
         aria-label="Main"
-        className="flex flex-1 items-center overflow-y-auto px-4 pb-16"
+        // min-h-0 lets the nav shrink so it can scroll, and my-auto on the
+        // list centers it only when there's room. Centering with
+        // items-center pushes overflow above the top, out of reach.
+        className="flex min-h-0 flex-1 overflow-y-auto px-4 pb-16 short:pb-4"
       >
-        <ul className="w-full">
+        <ul className="my-auto w-full">
           {links.map((link) => (
             <li
               key={link.path}
@@ -128,7 +131,7 @@ const MobileNavigation = ({
                 href={link.path}
                 onClick={close}
                 aria-current={link.active ? "page" : undefined}
-                className={`flex min-h-16 items-center gap-4 text-2xl font-medium uppercase tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-3xl ${
+                className={`flex min-h-16 items-center gap-4 text-2xl font-medium uppercase tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-3xl short:min-h-12 short:text-xl ${
                   link.active
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"

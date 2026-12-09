@@ -13,7 +13,7 @@ const routes = [
 export default function NotFound() {
   return (
     <div className="flex min-h-[70svh] flex-col bg-background">
-      <div className="shell flex flex-1 flex-col justify-center py-20 md:py-28">
+      <div className="shell flex flex-1 flex-col justify-center py-20 md:py-28 short:py-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <p className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:gap-5">

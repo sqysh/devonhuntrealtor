@@ -23,7 +23,7 @@ const initials = (name: string) =>
 export default function Testimonials() {
   return (
     <div className="bg-background">
-      <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36">
+      <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36 short:pb-8 short:pt-10">
         <p className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
           In their words
           <span aria-hidden="true" className="h-px w-14 bg-rule" />

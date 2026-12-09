@@ -5,6 +5,11 @@
    an in-app toggle is ever added. */
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
+/* Short viewports: phones turned sideways, including a foldable's outer
+   screen in landscape. Height-based, so it also covers short desktop
+   windows, and doesn't depend on any one device's width. */
+@custom-variant short (@media (max-height: 32rem));
+
 /* ============================================================
    1. PALETTE — fixed values, identical in both modes.
    Nothing in the app should reference these directly; the

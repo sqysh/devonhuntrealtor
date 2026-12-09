@@ -68,7 +68,7 @@ export default async function TownPage({ params }: Props) {
     <div className="bg-background">
       <JsonLd schema={breadcrumbSchema} />
 
-      <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36">
+      <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36 short:pb-8 short:pt-10">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             <li>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { container, drawRule, rise } from "@/lib/constants/motion.constants";
 
 export default function HomeHero() {
@@ -71,7 +71,9 @@ export default function HomeHero() {
   return (
     <section
       aria-labelledby="home-hero-heading"
-      className="relative isolate h-[calc(100svh-4.5rem)] min-h-144 w-full overflow-hidden"
+      // min-h rather than h, so content taller than a short screen (a
+      // phone in landscape) grows the hero instead of being clipped.
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] w-full flex-col overflow-hidden py-16 short:py-8"
     >
       <video
         ref={videoRef}
@@ -103,58 +105,62 @@ export default function HomeHero() {
           read as open instead of boxed. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-linear-to-t from-background via-background/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/4 max-h-48 bg-linear-to-t from-background via-background/60 to-transparent"
       />
 
-      <motion.div
-        variants={reduceMotion ? undefined : container}
-        initial={reduceMotion ? undefined : "hidden"}
-        animate={reduceMotion ? undefined : "visible"}
-        className="shell relative z-20 flex h-full flex-col items-center justify-center text-center"
-      >
-        <motion.h1
-          variants={reduceMotion ? undefined : rise}
-          id="home-hero-heading"
-          className="flex flex-col items-center gap-3 text-[clamp(1.5rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-white sm:flex-row sm:gap-0"
-        >
-          <span className="whitespace-nowrap">Devon Hunt</span>{" "}
-          <motion.span
-            variants={reduceMotion ? undefined : drawRule}
-            aria-hidden="true"
-            className="h-1 w-20 shrink-0 bg-rule sm:mx-5 sm:h-[1.1em] sm:w-1.5 md:mx-8 lg:mx-10"
-          />{" "}
-          <span className="whitespace-nowrap">MA Realtor&reg;</span>
-        </motion.h1>
-
-        <motion.p
-          variants={reduceMotion ? undefined : rise}
-          className="mt-8 max-w-3xl text-balance text-[clamp(1rem,2.4vw,1.625rem)] font-medium leading-relaxed text-white/90"
-        >
-          Representing buyers, sellers, and renters across{" "}
-          <span className="whitespace-nowrap font-semibold text-rule">
-            Massachusetts
-          </span>
-          <span className="mt-1 block">
-            with candid guidance from first showing to closing.
-          </span>
-        </motion.p>
-
+      {/* The server renders the text hidden, ready to animate in, so the
+          animation always has to run. reducedMotion="user" drops the
+          movement and keeps only the fade for people who've asked the
+          OS to reduce motion. Switching the animation off instead left
+          the hero text invisible for them. */}
+      <MotionConfig reducedMotion="user">
         <motion.div
-          variants={reduceMotion ? undefined : rise}
-          className="mt-12 lg:mt-14"
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          className="shell relative z-20 flex flex-1 flex-col items-center justify-center text-center"
         >
-          <Link
-            href="/contact"
-            className="group relative inline-flex min-h-12 items-center justify-center overflow-hidden border-[3px] border-white px-6 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:text-on-rule focus-visible:text-on-rule focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-10 sm:text-sm"
+          <motion.h1
+            variants={rise}
+            id="home-hero-heading"
+            className="flex flex-col items-center gap-3 text-[clamp(1.5rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-white sm:flex-row sm:gap-0"
           >
-            <span
+            <span className="whitespace-nowrap">Devon Hunt</span>{" "}
+            <motion.span
+              variants={drawRule}
               aria-hidden="true"
-              className="absolute inset-0 origin-bottom scale-y-0 bg-rule transition-transform duration-300 ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100 motion-reduce:transition-none"
-            />
-            <span className="relative">Request a consultation</span>
-          </Link>
+              className="h-1 w-20 shrink-0 bg-rule sm:mx-5 sm:h-[1.1em] sm:w-1.5 md:mx-8 lg:mx-10"
+            />{" "}
+            <span className="whitespace-nowrap">MA Realtor&reg;</span>
+          </motion.h1>
+
+          <motion.p
+            variants={rise}
+            className="mt-8 short:mt-4 max-w-3xl text-balance text-[clamp(1rem,2.4vw,1.625rem)] font-medium leading-relaxed text-white/90"
+          >
+            Representing buyers, sellers, and renters across{" "}
+            <span className="whitespace-nowrap font-semibold text-rule">
+              Massachusetts
+            </span>
+            <span className="mt-1 block">
+              with candid guidance from first showing to closing.
+            </span>
+          </motion.p>
+
+          <motion.div variants={rise} className="mt-12 lg:mt-14 short:mt-6">
+            <Link
+              href="/contact"
+              className="group relative inline-flex min-h-12 items-center justify-center overflow-hidden border-[3px] border-white px-6 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:text-on-rule focus-visible:text-on-rule focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-10 sm:text-sm"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 origin-bottom scale-y-0 bg-rule transition-transform duration-300 ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100 motion-reduce:transition-none"
+              />
+              <span className="relative">Request a consultation</span>
+            </Link>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </MotionConfig>
 
       {/* WCAG 2.2.2 — moving content that starts on its own needs a
           way to stop it. */}
