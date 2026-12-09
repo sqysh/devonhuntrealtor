@@ -12,9 +12,9 @@ import { townPath } from "@/app/(public)/[town]/_constants/town-guides.constants
 
 export const metadata: Metadata = pageMetadata({
   path: "/areas",
-  title: "North Shore Areas Served",
+  title: "Areas Served in Massachusetts",
   description:
-    "Devon Hunt works with buyers and sellers in Marblehead, Swampscott, Salem, Beverly, Lynn, Peabody, Danvers, Melrose, and towns across the North Shore, Cape Ann, and the Merrimack Valley.",
+    "Devon Hunt works with buyers and sellers all over Massachusetts, most often in Marblehead, Framingham, Natick, Taunton, and across the North Shore, Cape Ann, and the Merrimack Valley.",
 });
 
 export default function Areas() {
@@ -31,8 +31,8 @@ export default function Areas() {
         </h1>
 
         <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-          Based in Marblehead and working the North Shore, Cape Ann, the
-          Merrimack Valley, and the communities just north of Boston.
+          Based in Marblehead and working all over Massachusetts, from the North
+          Shore to MetroWest and Taunton.
         </p>
       </header>
 
@@ -126,10 +126,9 @@ export default function Areas() {
             Don&rsquo;t see your town?
           </h2>
           <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
-            I&rsquo;m licensed throughout Massachusetts. If you&rsquo;re buying
-            or selling somewhere that isn&rsquo;t listed here, get in touch
-            &mdash; I&rsquo;ll either work it myself or connect you with someone
-            who knows that market cold.
+            I work all over Massachusetts. If you&rsquo;re buying or selling
+            somewhere that isn&rsquo;t listed here, get in touch and we&rsquo;ll
+            talk it through.
           </p>
           <div className="mt-8">
             <ContactMeBtn />

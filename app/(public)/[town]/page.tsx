@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     path: town.path,
     title: `${town.name} Real Estate Agent`,
-    description: `Looking for a ${town.name}, MA Realtor®? Devon Hunt, an Accredited Buyer's Representative with The Proper Nest Real Estate in Marblehead, helps buyers, sellers, and renters in ${town.name} and across the North Shore.`,
+    description: `Looking for a ${town.name}, MA Realtor®? Devon Hunt, an Accredited Buyer's Representative with The Proper Nest Real Estate in Marblehead, helps buyers, sellers, and renters in ${town.name} and across Massachusetts.`,
   });
 }
 

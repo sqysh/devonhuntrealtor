@@ -15,6 +15,8 @@ export const DEVON = {
   phoneHref: "tel:+19788185303",
   email: "devon@thepropernest.com",
   practicingSince: 2020,
+  /** Massachusetts real estate license. */
+  license: "9571707",
   image: `${SITE_URL}/images/devon-02.png`,
   office: {
     id: `${SITE_URL}/#the-proper-nest`,

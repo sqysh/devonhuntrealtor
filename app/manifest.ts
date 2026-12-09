@@ -5,8 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Devon Hunt — Massachusetts Realtor",
     short_name: "Devon Hunt",
-    description:
-      "Buying, selling, and renting across the North Shore and Greater Boston.",
+    description: "Buying, selling, and renting across Massachusetts.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

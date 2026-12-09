@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "About",
   description:
-    "Meet Devon Hunt, a Marblehead-based Realtor\u00AE and Accredited Buyer's Representative (ABR\u00AE) with The Proper Nest Real Estate, serving 150+ clients on the North Shore since 2020.",
+    "Meet Devon Hunt, a Marblehead-based Realtor\u00AE and Accredited Buyer's Representative (ABR\u00AE) with The Proper Nest Real Estate, serving 150+ clients across Massachusetts since 2020.",
 });
 
 const atAGlance = [
@@ -19,6 +19,7 @@ const atAGlance = [
     value: "Accredited Buyer's Representative (ABR\u00AE)",
   },
   { label: "Licensed", value: "Massachusetts" },
+  { label: "License number", value: DEVON.license },
   { label: "Brokerage", value: "The Proper Nest Real Estate" },
   { label: "Based in", value: "Marblehead, MA" },
   { label: "Practicing since", value: "2020" },
@@ -109,9 +110,9 @@ export default function AboutPage() {
               <p>
                 I&rsquo;m based in Marblehead and I know the North Shore, partly
                 from working here and partly from years of hauling a kit into
-                clubs up and down the coast. If you&rsquo;re somewhere else in
-                the state, I&rsquo;ll travel, or I&rsquo;ll point you toward
-                someone who really knows your area.
+                clubs up and down the coast. But I work all over the state, and
+                a lot of my clients are in Framingham, Natick, and Taunton.
+                Wherever you are in Massachusetts, I&rsquo;ll come to you.
               </p>
             </div>
             <dl className="mt-12 border-b border-border">

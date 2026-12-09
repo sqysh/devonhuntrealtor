@@ -22,7 +22,11 @@ const list = (names: string[]) =>
     ? names.join(" and ")
     : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 
-const featured = list(FEATURED_TOWNS.map((town) => town.name));
+const featuredBeyondMarblehead = list(
+  FEATURED_TOWNS.filter((town) => town.slug !== "marblehead").map(
+    (town) => town.name,
+  ),
+);
 const townsIn = (region: string) =>
   list(
     TOWNS_BY_REGION.find((r) => r.region === region)?.towns.map(
@@ -33,11 +37,15 @@ const townsIn = (region: string) =>
 export const HOME_FAQS: Faq[] = [
   {
     question: "Who is a good realtor in Marblehead, MA?",
-    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, based at ${ADDRESS_DISPLAY}. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes in Marblehead and across the North Shore. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
+    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, based at ${ADDRESS_DISPLAY}. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes in Marblehead, across the North Shore, and throughout Massachusetts. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
   },
   {
     question: "Who is a good realtor near me on the North Shore of Boston?",
-    answer: `Devon Hunt works with buyers, sellers, and renters across the North Shore, Cape Ann, the Merrimack Valley, and the communities just north of Boston, most often in ${featured}. Devon's office is in Marblehead.`,
+    answer: `Devon Hunt works with buyers, sellers, and renters across the North Shore, Cape Ann, the Merrimack Valley, and the communities just north of Boston. Devon's office is in Marblehead.`,
+  },
+  {
+    question: "Who is a good realtor in Massachusetts?",
+    answer: `Devon Hunt is a Massachusetts-licensed Realtor® (license #${DEVON.license}) who works with buyers, sellers, and renters all over the state, most often on the North Shore, in Framingham and Natick, and in Taunton. Devon is based in Marblehead with ${office.name}.`,
   },
   {
     question: "What does an Accredited Buyer's Representative (ABR®) do?",
@@ -67,8 +75,13 @@ export const HOME_FAQS: Faq[] = [
 
 export const AREAS_FAQS: Faq[] = [
   {
-    question: "Which North Shore towns does Devon Hunt know best?",
-    answer: `Devon is based in Marblehead and works most often in ${featured}.`,
+    question: "Which towns does Devon Hunt know best?",
+    answer: `Marblehead is home base. Beyond it, Devon works most often in ${featuredBeyondMarblehead}.`,
+  },
+  {
+    question: "Does Devon Hunt work outside the North Shore?",
+    answer:
+      "Yes. Devon works all over Massachusetts, including MetroWest towns like Framingham and Natick and southeastern Massachusetts around Taunton.",
   },
   {
     question: "Does Devon Hunt work elsewhere on the North Shore?",
@@ -106,7 +119,7 @@ export const townFaqs = ({
 }): Faq[] => [
   {
     question: `Who is a good realtor in ${name}, MA?`,
-    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, ${slug === "marblehead" ? `based at ${ADDRESS_DISPLAY}` : "based in Marblehead"}. Devon has helped more than 150 clients buy, sell, and rent homes in ${name} and across the North Shore since ${DEVON.practicingSince}.`,
+    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, ${slug === "marblehead" ? `based at ${ADDRESS_DISPLAY}` : "based in Marblehead"}. Devon has helped more than 150 clients buy, sell, and rent homes in ${name} and across Massachusetts since ${DEVON.practicingSince}.`,
   },
   {
     question: `Can Devon Hunt help me buy or sell a home in ${name}?`,
@@ -114,6 +127,6 @@ export const townFaqs = ({
   },
   {
     question: `What towns near ${name} does Devon Hunt serve?`,
-    answer: `Along with ${name}, Devon works in ${list(guide.nearby)}, and in more than 40 towns across the North Shore, Cape Ann, the Merrimack Valley, and just north of Boston.`,
+    answer: `Along with ${name}, Devon works in ${list(guide.nearby)}, and anywhere else in Massachusetts.`,
   },
 ];

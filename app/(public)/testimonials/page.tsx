@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/testimonials",
   title: "Client Testimonials",
   description:
-    "Reviews from buyers, sellers, and renters who worked with Devon Hunt, a North Shore Realtor\u00AE with The Proper Nest Real Estate in Marblehead, MA.",
+    "Reviews from buyers, sellers, and renters who worked with Devon Hunt, a Massachusetts Realtor\u00AE with The Proper Nest Real Estate in Marblehead, MA.",
 });
 
 const initials = (name: string) =>

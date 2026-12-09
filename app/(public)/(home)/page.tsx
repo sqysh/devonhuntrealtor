@@ -11,7 +11,7 @@ import { HOME_FAQS } from "@/lib/schema/faq";
 export const metadata: Metadata = pageMetadata({
   path: "/",
   description:
-    "Devon Hunt is a Marblehead Realtor\u00AE and Accredited Buyer's Representative with The Proper Nest Real Estate, helping buyers, sellers, and renters across the North Shore of Boston since 2020.",
+    "Devon Hunt is a Marblehead Realtor\u00AE and Accredited Buyer's Representative with The Proper Nest Real Estate, helping buyers, sellers, and renters across Massachusetts since 2020, from the North Shore to Framingham, Natick, and Taunton.",
 });
 
 export default function Home() {

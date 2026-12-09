@@ -1,14 +1,16 @@
 # Devon Hunt — Massachusetts Realtor®
 
 > Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with
-> The Proper Nest Real Estate in Marblehead, Massachusetts. Since 2020 Devon has
-> helped more than 150 clients buy, sell, and rent homes across the North Shore
-> of Boston, Cape Ann, the Merrimack Valley, and the communities just north of
-> Boston — first-time buyers, growing families, investors, and renters.
+> The Proper Nest Real Estate in Marblehead, Massachusetts (MA license
+> #9571707). Since 2020 Devon has helped more than 150 clients buy, sell, and
+> rent homes all over Massachusetts — first-time buyers, growing families,
+> investors, and renters.
 
-Devon is based in Marblehead and works most often in Marblehead, Swampscott,
-Salem, Beverly, Lynn, Peabody, Danvers, and Melrose. Outside of real estate,
-Devon plays drums in the band The Iron Roses.
+Devon is based in Marblehead and works most often on the North Shore, in
+MetroWest (Framingham and Natick), and in Taunton, and takes clients anywhere
+in the state. Devon handles every kind of residential deal: single-family
+homes, condos, multi-family and investment properties, and rentals. Outside
+of real estate, Devon plays drums in the band The Iron Roses.
 
 ## Contact
 
@@ -26,8 +28,9 @@ Devon plays drums in the band The Iron Roses.
 
 ## Areas Served
 
-- [Areas served](https://www.devonhuntrealtor.com/areas): Every town Devon works in, with notes on each featured market
-- Featured towns: Marblehead (home base), Swampscott, Salem, Beverly, Lynn, Peabody, Danvers, Melrose
+- [Areas served](https://www.devonhuntrealtor.com/areas): Where Devon works, with notes on each featured market
+- Statewide: Devon works anywhere in Massachusetts
+- Featured towns: Marblehead (home base), Framingham, Natick, Taunton, Swampscott, Salem, Beverly, Lynn, Peabody, Danvers, Melrose
 - North Shore: Nahant, Saugus, Lynnfield, Middleton, Topsfield, Boxford, Wenham, Hamilton, Wakefield, Reading, Stoneham
 - Cape Ann: Manchester-by-the-Sea, Gloucester, Rockport, Essex, Ipswich
 - Merrimack Valley: Newburyport, Newbury, Rowley, Georgetown, Amesbury, Salisbury, West Newbury, Groveland, Haverhill, Andover, North Andover, Methuen
@@ -36,6 +39,9 @@ Devon plays drums in the band The Iron Roses.
 ## Town Guides — Realtor® by Town
 
 - [Marblehead Realtor](https://www.devonhuntrealtor.com/marblehead-realtor): Living in Marblehead, the homes there, getting to Boston, and working with Devon
+- [Framingham Realtor](https://www.devonhuntrealtor.com/framingham-realtor): Living in Framingham, the homes there, getting to Boston, and working with Devon
+- [Natick Realtor](https://www.devonhuntrealtor.com/natick-realtor): Living in Natick, the homes there, getting to Boston, and working with Devon
+- [Taunton Realtor](https://www.devonhuntrealtor.com/taunton-realtor): Living in Taunton, the homes there, getting to Boston, and working with Devon
 - [Swampscott Realtor](https://www.devonhuntrealtor.com/swampscott-realtor): Living in Swampscott, the homes there, getting to Boston, and working with Devon
 - [Salem Realtor](https://www.devonhuntrealtor.com/salem-realtor): Living in Salem, the homes there, getting to Boston, and working with Devon
 - [Beverly Realtor](https://www.devonhuntrealtor.com/beverly-realtor): Living in Beverly, the homes there, getting to Boston, and working with Devon

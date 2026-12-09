@@ -27,6 +27,45 @@ const TOWN_GUIDES: Record<string, TownGuide> = {
       "There's no train station in town. Most commuters drive to the Swampscott or Salem commuter rail stations, or drive into Boston.",
     nearby: ["Swampscott", "Salem"],
   },
+  framingham: {
+    living:
+      "Framingham became a city in 2018 and is the largest community in MetroWest, about 20 miles west of Boston. It's home to Framingham State University, Callahan State Park, Farm Pond, and the Cochituate Rail Trail, and its downtown has been adding apartments and restaurants.",
+    homes: [
+      "Capes, ranches, and split-levels from the postwar building boom",
+      "Larger colonials on the north side, around Nobscot and Saxonville",
+      "Two- and three-family homes near downtown",
+      "Condos and townhouses, many close to Route 9 and the Mass Pike",
+    ],
+    commute:
+      "Framingham's downtown station on the Framingham/Worcester commuter rail line runs to Back Bay and South Station, and the Mass Pike and Route 9 both cross the city.",
+    nearby: ["Natick", "Ashland", "Sudbury", "Southborough"],
+  },
+  natick: {
+    living:
+      "Natick is a MetroWest town about 17 miles west of Boston, with a walkable center around the Common, the Natick Mall on Route 9, Lake Cochituate, and the Boston Marathon route running straight through town.",
+    homes: [
+      "Victorians and colonials near Natick Center and in South Natick",
+      "Capes, ranches, and split-levels in the neighborhoods off Routes 27 and 135",
+      "New construction, often replacing older homes",
+      "Condos and townhouses near Route 9 and the town center",
+    ],
+    commute:
+      "Natick Center and West Natick both have stops on the Framingham/Worcester commuter rail line to Back Bay and South Station, and the Mass Pike runs along the north side of town.",
+    nearby: ["Framingham", "Wellesley", "Wayland", "Sherborn"],
+  },
+  taunton: {
+    living:
+      "Taunton is a city in southeastern Massachusetts known as the Silver City for its history of silversmithing. Life centers on Taunton Green downtown and the Taunton River, with Route 24, Route 140, and I-495 all close by.",
+    homes: [
+      "Victorians and older colonials near Taunton Green",
+      "Two- and three-family homes, popular with owner-occupants and investors",
+      "Ranches, capes, and colonials in the outer neighborhoods",
+      "Newer subdivisions and condo communities",
+    ],
+    commute:
+      "South Coast Rail, which opened in 2025, added commuter rail stops at Taunton Depot and East Taunton with trains to South Station. Route 24 and I-495 make the drive to Boston, Providence, and the South Coast straightforward.",
+    nearby: ["Raynham", "Norton", "Berkley", "Lakeville"],
+  },
   swampscott: {
     living:
       "Swampscott sits between Lynn and Marblehead with a long run of public beaches, from King's Beach to Phillips Beach, and a compact town center along Humphrey Street. Buyers come for the combination of ocean access and a train into Boston.",

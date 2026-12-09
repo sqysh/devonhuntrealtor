@@ -7,9 +7,9 @@ import { SERVICES } from "@/app/(public)/services/_constants/services.constants"
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
-  title: "Buying, Selling & Renting on the North Shore",
+  title: "Buying, Selling & Renting in Massachusetts",
   description:
-    "Devon Hunt helps clients buy, sell, and rent homes in Marblehead, Swampscott, Salem, Beverly, and across the North Shore of Boston, with ABR\u00AE-certified buyer representation.",
+    "Devon Hunt helps clients buy, sell, and rent homes across Massachusetts, from Marblehead and the North Shore to Framingham, Natick, and Taunton, with ABR\u00AE-certified buyer representation.",
 });
 
 export default function ServicesPage() {

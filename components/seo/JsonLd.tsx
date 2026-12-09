@@ -19,11 +19,14 @@ const address = {
   addressCountry: office.addressCountry,
 };
 
-const areaServed = ALL_TOWNS.map((town) => ({
-  "@type": "City",
-  name: `${town.name}, MA`,
-  containedInPlace: { "@type": "State", name: "Massachusetts" },
-}));
+const areaServed = [
+  { "@type": "State", name: "Massachusetts" },
+  ...ALL_TOWNS.map((town) => ({
+    "@type": "City",
+    name: `${town.name}, MA`,
+    containedInPlace: { "@type": "State", name: "Massachusetts" },
+  })),
+];
 
 const schema = {
   "@context": "https://schema.org",
@@ -33,7 +36,7 @@ const schema = {
       "@id": DEVON.id,
       name: DEVON.name,
       jobTitle: DEVON.jobTitle,
-      description: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters across the North Shore of Boston, Cape Ann, and the Merrimack Valley since ${DEVON.practicingSince}.`,
+      description: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters across Massachusetts since ${DEVON.practicingSince}, from Marblehead and the North Shore to Framingham, Natick, and Taunton.`,
       url: SITE_URL,
       image: DEVON.image,
       telephone: DEVON.phone,
@@ -43,12 +46,20 @@ const schema = {
       areaServed,
       worksFor: { "@id": office.id },
       knowsAbout: [
+        "Massachusetts real estate",
         "North Shore Massachusetts real estate",
         "Marblehead real estate",
+        "MetroWest Massachusetts real estate",
+        "Framingham real estate",
+        "Natick real estate",
+        "Taunton real estate",
         "Buyer representation",
         "First-time home buyers",
         "Home selling",
         "Rentals",
+        "Condos",
+        "Multi-family homes",
+        "Investment properties",
       ],
       knowsLanguage: "English",
       hasCredential: [
@@ -65,6 +76,11 @@ const schema = {
           "@type": "EducationalOccupationalCredential",
           name: "Massachusetts Real Estate License",
           credentialCategory: "professional license",
+          identifier: DEVON.license,
+          recognizedBy: {
+            "@type": "GovernmentOrganization",
+            name: "Massachusetts Board of Registration of Real Estate Brokers and Salespersons",
+          },
         },
       ],
       sameAs: DEVON_PROFILES,
