@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 const SITE_URL = "https://www.devonhuntrealtor.com";
 const NAME = "Devon Hunt";
-const TITLE = "Devon Hunt — Massachusetts Realtor\u00AE";
+const TITLE = "Devon Hunt — Marblehead & North Shore Realtor\u00AE";
 const DESCRIPTION =
   "Devon Hunt, Accredited Buyer's Representative with The Proper Nest Real Estate. Helping buyers, sellers, and renters across the North Shore and Greater Boston since 2020.";
 

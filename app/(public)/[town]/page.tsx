@@ -94,8 +94,7 @@ export default async function TownPage({ params }: Props) {
         </nav>
 
         <h1 className="mt-7 text-[clamp(2.5rem,8vw,5.5rem)] font-medium uppercase leading-[0.88] tracking-tight text-foreground">
-          {name}
-          <span className="block">Realtor&reg;</span>
+          {name} <span className="block">Realtor&reg;</span>
         </h1>
 
         {blurb && (

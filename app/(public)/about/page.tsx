@@ -8,7 +8,7 @@ import { DEVON, SITE_URL } from "@/lib/schema/devon";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
-  title: "About Devon Hunt",
+  title: "About",
   description:
     "Meet Devon Hunt, a Marblehead-based Realtor\u00AE and Accredited Buyer's Representative (ABR\u00AE) with The Proper Nest Real Estate, serving 150+ clients on the North Shore since 2020.",
 });
@@ -46,8 +46,7 @@ export default function AboutPage() {
         </p>
 
         <h1 className="mt-7 text-[clamp(2.5rem,8vw,5.5rem)] font-medium uppercase leading-[0.88] tracking-tight text-foreground">
-          Hello, I&rsquo;m
-          <span className="block">Devon Hunt</span>
+          Hello, I&rsquo;m <span className="block">Devon Hunt</span>
         </h1>
 
         <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">

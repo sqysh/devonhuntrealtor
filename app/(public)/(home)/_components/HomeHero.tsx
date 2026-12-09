@@ -117,12 +117,12 @@ export default function HomeHero() {
           id="home-hero-heading"
           className="flex flex-col items-center gap-3 text-[clamp(1.5rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-white sm:flex-row sm:gap-0"
         >
-          <span className="whitespace-nowrap">Devon Hunt</span>
+          <span className="whitespace-nowrap">Devon Hunt</span>{" "}
           <motion.span
             variants={reduceMotion ? undefined : drawRule}
             aria-hidden="true"
             className="h-1 w-20 shrink-0 bg-rule sm:mx-5 sm:h-[1.1em] sm:w-1.5 md:mx-8 lg:mx-10"
-          />
+          />{" "}
           <span className="whitespace-nowrap">MA Realtor&reg;</span>
         </motion.h1>
 
