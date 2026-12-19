@@ -33,15 +33,28 @@ const townsIn = (region: string) =>
       (town) => town.name,
     ) ?? [],
   );
+const northShoreFeatured = list(
+  FEATURED_TOWNS.filter((town) => town.region === "north-shore").map(
+    (town) => town.name,
+  ),
+);
+
+/** On both the home page and the North Shore page, which each target it. */
+const BEST_NORTH_SHORE: Faq = {
+  question: "Who is the best realtor on the North Shore of Boston?",
+  // The quotes are from the testimonials page.
+  answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, on the North Shore of Boston. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes, many of them on the North Shore, and knows ${northShoreFeatured} best. Clients describe Devon as "knowledgeable, accommodating, communicative, and honest," and one couple selling the home they'd owned for over 30 years had several offers within a few days. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
+};
 
 export const HOME_FAQS: Faq[] = [
+  BEST_NORTH_SHORE,
   {
     question: "Who is a good realtor in Marblehead, MA?",
     answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, based at ${ADDRESS_DISPLAY}. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes in Marblehead, across the North Shore, and throughout Massachusetts. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
   },
   {
     question: "Who is a good realtor near me on the North Shore of Boston?",
-    answer: `Devon Hunt works with buyers, sellers, and renters across the North Shore, Cape Ann, the Merrimack Valley, and the communities just north of Boston. Devon's office is in Marblehead.`,
+    answer: `Devon Hunt works from ${office.name} at ${ADDRESS_DISPLAY} and represents buyers, sellers, and renters in every North Shore town, including ${northShoreFeatured}, as well as Cape Ann, the Merrimack Valley, and the communities just north of Boston. Devon comes to you. Call ${DEVON.phoneDisplay}.`,
   },
   {
     question: "Who is a good realtor in Massachusetts?",
@@ -94,6 +107,27 @@ export const AREAS_FAQS: Faq[] = [
   {
     question: "Does Devon Hunt work in the cities just north of Boston?",
     answer: `Yes. Devon serves ${townsIn("inner-boston")}, along with Melrose.`,
+  },
+];
+
+export const NORTH_SHORE_FAQS: Faq[] = [
+  BEST_NORTH_SHORE,
+  {
+    question: "What is the North Shore of Boston?",
+    answer:
+      "The North Shore is the coast and the towns north of Boston, mostly in Essex County. It runs from Lynn, Swampscott, and Nahant through Marblehead, Salem, and Beverly up to Cape Ann and Newburyport, and inland to towns like Peabody, Danvers, Topsfield, and Boxford.",
+  },
+  {
+    question: "Which North Shore towns does Devon Hunt serve?",
+    answer: `All of them. Devon knows ${northShoreFeatured} best, and also serves ${townsIn("north-shore")}; ${townsIn("cape-ann")} on Cape Ann; and ${townsIn("merrimack")} in the Merrimack Valley.`,
+  },
+  {
+    question: "Where is Devon Hunt's office on the North Shore?",
+    answer: `Devon works from ${office.name} at ${ADDRESS_DISPLAY}, and comes to clients anywhere on the North Shore.`,
+  },
+  {
+    question: "Can Devon Hunt help me buy or sell a home on the North Shore?",
+    answer: `Yes. Devon represents buyers, sellers, and renters across the North Shore, including first-time buyers, families who've outgrown their home, and investors. Sellers get a detailed market analysis, marketing, staging advice, and negotiation. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
   },
 ];
 

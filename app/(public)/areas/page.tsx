@@ -90,7 +90,16 @@ export default function Areas() {
           {TOWNS_BY_REGION.map(({ region, label, towns }) => (
             <div key={region}>
               <h3 className="border-b-2 border-rule pb-3 text-sm font-bold uppercase tracking-[0.12em] text-foreground">
-                {label}
+                {region === "north-shore" ? (
+                  <Link
+                    href="/north-shore-realtor"
+                    className="rounded-control underline decoration-rule decoration-2 underline-offset-4 transition-colors duration-200 hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  >
+                    {label}
+                  </Link>
+                ) : (
+                  label
+                )}
               </h3>
               <ul>
                 {towns.map((town) => (

@@ -172,6 +172,16 @@ export default async function TownPage({ params }: Props) {
               </li>
             );
           })}
+          {town.region === "north-shore" && (
+            <li>
+              <Link
+                href="/north-shore-realtor"
+                className={`${crumbLink} text-base font-semibold text-foreground underline decoration-rule decoration-2 underline-offset-4`}
+              >
+                All of the North Shore
+              </Link>
+            </li>
+          )}
           <li>
             <Link
               href="/areas"
