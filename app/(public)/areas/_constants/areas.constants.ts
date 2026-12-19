@@ -176,6 +176,12 @@ const towns: Town[] = [
 
 export const FEATURED_TOWNS = towns.filter((town) => town.featured);
 
+/**
+ * Lives here rather than with the town guides so the footer can link the
+ * town pages without pulling every guide into the client bundle.
+ */
+export const townPath = (slug: string) => `/${slug}-realtor`;
+
 export const TOWNS_BY_REGION = regionOrder
   .map((region) => ({
     region,

@@ -12,6 +12,10 @@ import {
   MAPS_HREF,
   SOCIAL_PROFILES,
 } from "@/lib/schema/devon";
+import {
+  FEATURED_TOWNS,
+  townPath,
+} from "@/app/(public)/areas/_constants/areas.constants";
 
 const PHONE_DISPLAY = DEVON.phoneDisplay;
 const PHONE_HREF = DEVON.phoneHref;
@@ -23,6 +27,18 @@ const SQYSH_HREF =
 
 const contactLink =
   "inline-flex min-h-11 items-center gap-2.5 rounded-control text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+
+const areaLink =
+  "inline-flex min-h-11 items-center rounded-control text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+
+/** Every page links the area pages, so crawlers reach them from anywhere. */
+const areaLinks = [
+  { href: "/north-shore-realtor", label: "North Shore" },
+  ...FEATURED_TOWNS.map((town) => ({
+    href: townPath(town.slug),
+    label: town.name,
+  })),
+];
 
 type SocialLink = {
   linkKey: string;
@@ -121,6 +137,27 @@ const Footer = () => {
             </a>
           </li>
         </ul>
+
+        <nav
+          aria-labelledby="footer-areas-heading"
+          className="mt-8 border-t border-border pt-8"
+        >
+          <h2
+            id="footer-areas-heading"
+            className="text-xs font-semibold uppercase tracking-[0.28em] text-subtle-foreground"
+          >
+            Realtor&reg; by area
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-x-6">
+            {areaLinks.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className={areaLink}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-10 flex flex-col gap-2 text-xs text-subtle-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>

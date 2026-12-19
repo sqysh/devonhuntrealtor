@@ -7,8 +7,8 @@ import { AREAS_FAQS } from "@/lib/schema/faq";
 import {
   FEATURED_TOWNS,
   TOWNS_BY_REGION,
+  townPath,
 } from "@/app/(public)/areas/_constants/areas.constants";
-import { townPath } from "@/app/(public)/[town]/_constants/town-guides.constants";
 
 export const metadata: Metadata = pageMetadata({
   path: "/areas",

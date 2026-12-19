@@ -1,4 +1,7 @@
-import { FEATURED_TOWNS } from "@/app/(public)/areas/_constants/areas.constants";
+import {
+  FEATURED_TOWNS,
+  townPath,
+} from "@/app/(public)/areas/_constants/areas.constants";
 
 /**
  * Long-form content for the featured towns' landing pages. The one-line
@@ -154,8 +157,6 @@ const TOWN_GUIDES: Record<string, TownGuide> = {
     nearby: ["Malden", "Wakefield", "Stoneham", "Saugus"],
   },
 };
-
-export const townPath = (slug: string) => `/${slug}-realtor`;
 
 /** Featured towns that have a guide, in the order the areas page lists them. */
 export const TOWN_PAGES = FEATURED_TOWNS.flatMap((town) => {
