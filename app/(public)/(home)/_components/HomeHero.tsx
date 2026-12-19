@@ -138,7 +138,11 @@ export default function HomeHero() {
             variants={rise}
             className="mt-8 short:mt-4 max-w-3xl text-balance text-[clamp(1rem,2.4vw,1.625rem)] font-medium leading-relaxed text-white/90"
           >
-            Representing buyers, sellers, and renters across{" "}
+            Representing buyers, sellers, and renters on&nbsp;the&nbsp;
+            <span className="whitespace-nowrap font-semibold text-rule">
+              North Shore
+            </span>{" "}
+            and across{" "}
             <span className="whitespace-nowrap font-semibold text-rule">
               Massachusetts
             </span>
