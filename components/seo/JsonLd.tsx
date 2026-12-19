@@ -5,7 +5,13 @@
  * <body>. Pages add their own nodes (ProfilePage, FAQPage) that point
  * back here by @id.
  */
-import { DEVON, DEVON_PROFILES, SITE_URL, MAPS_HREF } from "@/lib/schema/devon";
+import {
+  DEVON,
+  DEVON_PROFILES,
+  MEMBERSHIPS,
+  SITE_URL,
+  MAPS_HREF,
+} from "@/lib/schema/devon";
 import { ALL_TOWNS } from "@/app/(public)/areas/_constants/areas.constants";
 
 const { office } = DEVON;
@@ -19,8 +25,15 @@ const address = {
   addressCountry: office.addressCountry,
 };
 
+const geo = { "@type": "GeoCoordinates", ...office.geo };
+
 const areaServed = [
   { "@type": "State", name: "Massachusetts" },
+  {
+    "@type": "Place",
+    name: "North Shore of Boston",
+    containedInPlace: { "@type": "State", name: "Massachusetts" },
+  },
   ...ALL_TOWNS.map((town) => ({
     "@type": "City",
     name: `${town.name}, MA`,
@@ -36,18 +49,20 @@ const schema = {
       "@id": DEVON.id,
       name: DEVON.name,
       jobTitle: DEVON.jobTitle,
-      description: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters across Massachusetts since ${DEVON.practicingSince}, from Marblehead and the North Shore to Framingham, Natick, and Taunton.`,
+      description: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters across Massachusetts since ${DEVON.practicingSince}, from Marblehead and the North Shore of Boston to Framingham, Natick, and Taunton.`,
       url: SITE_URL,
       image: DEVON.image,
       telephone: DEVON.phone,
       email: DEVON.email,
       address,
+      geo,
       hasMap: MAPS_HREF,
       areaServed,
       worksFor: { "@id": office.id },
+      memberOf: MEMBERSHIPS.map((name) => ({ "@type": "Organization", name })),
       knowsAbout: [
         "Massachusetts real estate",
-        "North Shore Massachusetts real estate",
+        "North Shore of Boston real estate",
         "Marblehead real estate",
         "MetroWest Massachusetts real estate",
         "Framingham real estate",
@@ -91,6 +106,7 @@ const schema = {
       name: office.name,
       url: office.url,
       address,
+      geo,
       telephone: DEVON.phone,
       employee: { "@id": DEVON.id },
     },

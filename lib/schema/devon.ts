@@ -27,8 +27,20 @@ export const DEVON = {
     addressRegion: "MA",
     postalCode: "01945",
     addressCountry: "US",
+    // From the US Census geocoder for the street address. "Near me"
+    // answers rank agents by distance, so the office needs a map point.
+    geo: { latitude: 42.501184, longitude: -70.855864 },
   },
 } as const;
+
+/**
+ * Using the REALTOR® mark requires membership in the national and state
+ * associations. Devon's local board isn't confirmed yet, so it's left out.
+ */
+export const MEMBERSHIPS = [
+  "National Association of REALTORS®",
+  "Massachusetts Association of REALTORS®",
+] as const;
 
 const { office } = DEVON;
 
