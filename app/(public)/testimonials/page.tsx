@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import Picture from "@/components/_shared/Picture";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import { TESTIMONIALS } from "./_constants/testimonials.constants";
+import { REVIEW_PROFILES } from "@/lib/schema/devon";
 
 export const metadata: Metadata = pageMetadata({
   path: "/testimonials",
@@ -104,6 +105,39 @@ export default function Testimonials() {
             );
           })}
         </ul>
+      </section>
+
+      <section
+        aria-labelledby="testimonials-review"
+        className="shell mb-16 md:mb-20"
+      >
+        <div className="border-t border-border pt-10">
+          <h2
+            id="testimonials-review"
+            className="text-xl font-medium uppercase leading-tight tracking-tight text-foreground md:text-2xl"
+          >
+            Worked with me?
+          </h2>
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-muted-foreground">
+            A few words about your experience helps the next buyer or seller
+            find the right agent. Read more reviews, or leave your own, on:
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            {REVIEW_PROFILES.map(({ label, url }) => (
+              <li key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-[0.16em] text-foreground underline decoration-rule underline-offset-4 transition-colors duration-200 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  {label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section

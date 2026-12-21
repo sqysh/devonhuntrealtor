@@ -77,3 +77,12 @@ export const PROFILE_LINKS = [
 ] as const;
 
 export const DEVON_PROFILES: string[] = PROFILE_LINKS.map(({ url }) => url);
+
+/**
+ * Profiles where past clients can leave a public review. Reviews on
+ * third-party sites count with Google and AI assistants; ones on this
+ * site don't. Add Google first once Devon has a Business Profile.
+ */
+export const REVIEW_PROFILES = PROFILE_LINKS.filter(({ label }) =>
+  ["Zillow", "Realtor.com"].includes(label),
+);
