@@ -17,10 +17,12 @@ const routes = [
  * app/sitemap.ts — served at /sitemap.xml. Town pages come from the same
  * list that generates their routes, so the sitemap can't drift from
  * what's actually routable.
+ *
+ * No lastModified: stamping every URL with the build time claims every
+ * page changed on every deploy, and Google stops trusting lastmod for
+ * sites that do that.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return [
     ...routes,
     ...TOWN_PAGES.map(({ path }) => ({
@@ -30,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ].map(({ path, changeFrequency, priority }) => ({
     url: `${BASE_URL}${path}`,
-    lastModified,
     changeFrequency,
     priority,
   }));
