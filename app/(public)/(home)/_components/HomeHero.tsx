@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import Picture from "@/components/_shared/Picture";
 import { container, drawRule, rise } from "@/lib/constants/motion.constants";
 
 export default function HomeHero() {
@@ -75,11 +76,20 @@ export default function HomeHero() {
       // phone in landscape) grows the hero instead of being clipped.
       className="relative isolate flex min-h-[calc(100svh-4.5rem)] w-full flex-col overflow-hidden py-16 short:py-8"
     >
+      {/* The still paints with the HTML, before the video can play, so
+          the hero isn't blank while it loads. It's the page's largest
+          paint, so it's preloaded; the video fades in over it. */}
+      <Picture
+        src="/images/home-hero-loading.jpg"
+        alt=""
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+        priority
+      />
+
       <video
         ref={videoRef}
         aria-hidden="true"
         tabIndex={-1}
-        poster="/images/home-hero-loading.jpg"
         className={`absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700 ${
           isReady ? "opacity-100" : "opacity-0"
         }`}
