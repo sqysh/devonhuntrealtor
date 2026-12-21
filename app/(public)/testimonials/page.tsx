@@ -86,7 +86,7 @@ export default function Testimonials() {
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-subtle text-sm font-bold tracking-wide text-rule"
+                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-subtle text-sm font-bold tracking-wide text-on-primary-subtle"
                       >
                         {initials(testimonial.name)}
                       </span>

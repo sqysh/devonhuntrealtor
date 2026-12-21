@@ -66,6 +66,7 @@
   --primary-hover: var(--pink-600);
   --primary-foreground: #ffffff;
   --primary-subtle: var(--pink-50); /* tinted backgrounds, badges */
+  --on-primary-subtle: var(--pink-700); /* 5.9:1 on primary-subtle */
 
   /* Interactive pink that still passes AA on white — use for
      text links and any button that carries white label text. */
@@ -111,6 +112,7 @@
     --primary-hover: var(--pink-300);
     --primary-foreground: var(--ink-950);
     --primary-subtle: color-mix(in oklab, var(--pink-500) 16%, transparent);
+    --on-primary-subtle: var(--pink-300);
 
     --primary-accessible: var(--pink-400);
 
@@ -151,6 +153,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-subtle: var(--primary-subtle);
+  --color-on-primary-subtle: var(--on-primary-subtle);
   --color-primary-accessible: var(--primary-accessible);
 
   --color-rule: var(--rule);
