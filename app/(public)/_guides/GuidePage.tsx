@@ -4,7 +4,8 @@ import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import FaqSection from "@/components/_shared/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";
 import { DEVON, SITE_URL } from "@/lib/schema/devon";
-import { GUIDES, type Guide } from "./guides.constants";
+import { GUIDES, SELLING_GUIDE, type Guide } from "./guides.constants";
+import { CALCULATOR_LINK } from "./guide-links";
 
 const subheading =
   "text-xs font-semibold uppercase tracking-[0.28em] text-subtle-foreground";
@@ -170,6 +171,18 @@ export default function GuidePage({ guide }: { guide: Guide }) {
           </ul>
         </div>
       </section>
+
+      {guide === SELLING_GUIDE && (
+        <div className="shell mt-10">
+          <p className="max-w-[62ch] text-base leading-relaxed text-foreground">
+            Want the numbers for your sale?{" "}
+            <Link href={CALCULATOR_LINK.path} className={inlineLink}>
+              Work out your deed excise tax and estimated proceeds
+            </Link>
+            .
+          </p>
+        </div>
+      )}
 
       <FaqSection
         title="Common questions"

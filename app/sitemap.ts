@@ -18,6 +18,11 @@ const routes = [
     changeFrequency: "yearly",
     priority: 0.8,
   },
+  {
+    path: "/massachusetts-deed-excise-tax-calculator",
+    changeFrequency: "yearly",
+    priority: 0.7,
+  },
   { path: "/testimonials", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "yearly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.8 },

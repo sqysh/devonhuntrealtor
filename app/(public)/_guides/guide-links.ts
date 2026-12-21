@@ -13,3 +13,8 @@ export const SELLING_GUIDE_LINK = {
 } as const;
 
 export const GUIDE_LINKS = [BUYING_GUIDE_LINK, SELLING_GUIDE_LINK];
+
+export const CALCULATOR_LINK = {
+  path: "/massachusetts-deed-excise-tax-calculator",
+  label: "Seller calculator",
+} as const;

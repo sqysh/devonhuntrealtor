@@ -9,6 +9,7 @@
  */
 import { DEVON } from "@/lib/schema/devon";
 import type { Faq } from "@/lib/schema/faq";
+import { deedExcise } from "@/lib/utils/deed-excise.utils";
 import { BUYING_GUIDE_LINK, SELLING_GUIDE_LINK } from "./guide-links";
 
 export type Guide = {
@@ -27,6 +28,12 @@ export type Guide = {
   costs: { title: string; intro: string; items: string[] };
   faqs: Faq[];
 };
+
+const exampleExcise = deedExcise(700000).toLocaleString("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
 
 const contact = `Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`;
 
@@ -204,8 +211,7 @@ export const SELLING_GUIDE: Guide = {
       },
       {
         term: "Deed excise tax",
-        detail:
-          "Paid by the seller at closing: $4.56 per $1,000 of the sale price in most of Massachusetts (Barnstable County has its own rate). On a $700,000 sale that's $3,192.",
+        detail: `Paid by the seller at closing: $4.56 per $1,000 of the sale price in most of Massachusetts (Barnstable County has its own rate). On a $700,000 sale that's ${exampleExcise}.`,
       },
     ],
   },
@@ -229,8 +235,7 @@ export const SELLING_GUIDE: Guide = {
     },
     {
       question: "Who pays the deed excise tax in Massachusetts?",
-      answer:
-        "The seller. It's $4.56 per $1,000 of the sale price in most of Massachusetts, so $3,192 on a $700,000 sale. Barnstable County has its own rate.",
+      answer: `The seller. It's $4.56 per $1,000 of the sale price in most of Massachusetts, so ${exampleExcise} on a $700,000 sale. Barnstable County has its own rate.`,
     },
     {
       question: "How long does it take to sell a house in Massachusetts?",
