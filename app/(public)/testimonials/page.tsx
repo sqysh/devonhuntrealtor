@@ -17,6 +17,8 @@ const initials = (name: string) =>
   name
     .trim()
     .split(/\s+/)
+    // Skip "&" in couples' names, so "John & Laurie" is JL, not J&.
+    .filter((part) => /^\p{L}/u.test(part))
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
