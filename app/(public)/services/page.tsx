@@ -4,6 +4,8 @@ import Link from "next/link";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import Picture from "@/components/_shared/Picture";
 import { SERVICES } from "@/app/(public)/services/_constants/services.constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { DEVON, SITE_URL } from "@/lib/schema/devon";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
@@ -12,9 +14,30 @@ export const metadata: Metadata = pageMetadata({
     "Devon Hunt helps clients buy, sell, and rent homes across Massachusetts, from Marblehead and the North Shore to Framingham, Natick, and Taunton, with ABR\u00AE-certified buyer representation.",
 });
 
+// One Service node per section, each pointing back at the agent node in
+// the root layout, so assistants can answer "who helps buyers/sellers/
+// renters in ..." with Devon.
+const servicesSchema = {
+  "@context": "https://schema.org",
+  "@graph": SERVICES.map((service) => ({
+    "@type": "Service",
+    "@id": `${SITE_URL}/services#${service.id}`,
+    name: `${service.title} in Massachusetts`,
+    serviceType: service.title,
+    description: service.intro,
+    url: `${SITE_URL}/services#${service.id}`,
+    provider: { "@id": DEVON.id },
+    areaServed: [
+      { "@type": "State", name: "Massachusetts" },
+      { "@type": "Place", name: "North Shore of Boston" },
+    ],
+  })),
+};
+
 export default function ServicesPage() {
   return (
     <div className="bg-background">
+      <JsonLd schema={servicesSchema} />
       <header className="shell pb-12 pt-20 md:pb-16 md:pt-28 lg:pt-36 short:pb-8 short:pt-10">
         <p className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
           What I do
@@ -27,6 +50,11 @@ export default function ServicesPage() {
 
         <p className="mt-8 max-w-[42ch] text-lg leading-relaxed text-muted-foreground">
           The only Realtor&reg; you will ever want.
+        </p>
+
+        <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted-foreground">
+          Buying, selling, and renting homes in Marblehead, across the North
+          Shore of Boston, and throughout Massachusetts.
         </p>
       </header>
 
