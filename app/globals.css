@@ -57,7 +57,7 @@
 
   --foreground: var(--ink-900);
   --muted-foreground: var(--ink-600); /* body copy under headings */
-  --subtle-foreground: var(--ink-400); /* captions, disabled, meta */
+  --subtle-foreground: var(--ink-500); /* captions, meta — 5.5:1 on sunken */
 
   --border: var(--ink-200);
   --border-strong: var(--ink-300);
@@ -100,7 +100,7 @@
 
     --foreground: #f4f4f7;
     --muted-foreground: #a8a8b4;
-    --subtle-foreground: #71717f;
+    --subtle-foreground: #868694; /* 5.2:1 on surface */
 
     --border: #26262e;
     --border-strong: #35353f;
