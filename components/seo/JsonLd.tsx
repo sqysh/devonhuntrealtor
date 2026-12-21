@@ -107,7 +107,9 @@ const schema = {
       url: office.url,
       address,
       geo,
-      telephone: DEVON.phone,
+      telephone: office.phone,
+      hasMap: office.googleMaps,
+      sameAs: [office.googleMaps],
       employee: { "@id": DEVON.id },
     },
     {

@@ -22,6 +22,11 @@ export const DEVON = {
     id: `${SITE_URL}/#the-proper-nest`,
     name: "The Proper Nest Real Estate",
     url: "https://www.thepropernest.com",
+    // The brokerage's own line and Google Business Profile (5.0, 56
+    // reviews as of 2026-12-21, several naming Devon). Matching them here
+    // ties Devon to that listing, since Devon doesn't have one yet.
+    phone: "+1-781-797-4020",
+    googleMaps: "https://maps.google.com/?cid=2191524177544635139",
     streetAddress: "257 Washington St #3",
     addressLocality: "Marblehead",
     addressRegion: "MA",
