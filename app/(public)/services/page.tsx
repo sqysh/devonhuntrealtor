@@ -6,6 +6,21 @@ import Picture from "@/components/_shared/Picture";
 import { SERVICES } from "@/app/(public)/services/_constants/services.constants";
 import JsonLd from "@/components/seo/JsonLd";
 import { DEVON, SITE_URL } from "@/lib/schema/devon";
+import {
+  BUYING_GUIDE_LINK,
+  SELLING_GUIDE_LINK,
+} from "@/app/(public)/_guides/guide-links";
+
+const GUIDE_FOR: Record<string, { path: string; title: string }> = {
+  buy: {
+    path: BUYING_GUIDE_LINK.path,
+    title: "How buying works in Massachusetts",
+  },
+  sell: {
+    path: SELLING_GUIDE_LINK.path,
+    title: "How selling works in Massachusetts",
+  },
+};
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
@@ -147,6 +162,17 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+
+                  {GUIDE_FOR[service.id] && (
+                    <p className="mt-6 text-sm">
+                      <Link
+                        href={GUIDE_FOR[service.id].path}
+                        className="rounded-control font-semibold text-foreground underline decoration-rule decoration-2 underline-offset-4 transition-colors duration-200 hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                      >
+                        {GUIDE_FOR[service.id].title}
+                      </Link>
+                    </p>
+                  )}
 
                   <div className="mt-8 lg:hidden">
                     <ContactMeBtn />

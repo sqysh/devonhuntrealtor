@@ -8,6 +8,16 @@ const routes = [
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/areas", changeFrequency: "monthly", priority: 0.8 },
   { path: "/north-shore-realtor", changeFrequency: "monthly", priority: 0.9 },
+  {
+    path: "/buying-a-home-in-massachusetts",
+    changeFrequency: "yearly",
+    priority: 0.8,
+  },
+  {
+    path: "/selling-a-home-in-massachusetts",
+    changeFrequency: "yearly",
+    priority: 0.8,
+  },
   { path: "/testimonials", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "yearly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.8 },

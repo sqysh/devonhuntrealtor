@@ -16,6 +16,7 @@ import {
   FEATURED_TOWNS,
   townPath,
 } from "@/app/(public)/areas/_constants/areas.constants";
+import { GUIDE_LINKS } from "@/app/(public)/_guides/guide-links";
 
 const PHONE_DISPLAY = DEVON.phoneDisplay;
 const PHONE_HREF = DEVON.phoneHref;
@@ -152,6 +153,24 @@ const Footer = () => {
             {areaLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className={areaLink}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-guides-heading" className="mt-6">
+          <h2
+            id="footer-guides-heading"
+            className="text-xs font-semibold uppercase tracking-[0.28em] text-subtle-foreground"
+          >
+            Massachusetts guides
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-x-6">
+            {GUIDE_LINKS.map(({ path, label }) => (
+              <li key={path}>
+                <Link href={path} className={areaLink}>
                   {label}
                 </Link>
               </li>
