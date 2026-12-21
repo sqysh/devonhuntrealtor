@@ -143,6 +143,7 @@ export default function ServicesPage() {
                     src={service.image}
                     alt=""
                     className="mt-8 aspect-4/3 w-full rounded-card object-cover"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 100vw"
                     priority={i === 0}
                   />
                 </div>

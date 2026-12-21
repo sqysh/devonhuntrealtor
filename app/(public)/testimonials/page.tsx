@@ -80,6 +80,7 @@ export default function Testimonials() {
                         src={testimonial.img}
                         alt=""
                         className="h-12 w-12 shrink-0 rounded-full object-cover"
+                        sizes="48px"
                         priority={false}
                       />
                     ) : (

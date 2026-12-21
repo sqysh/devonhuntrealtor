@@ -93,12 +93,14 @@ const MobileNavigation = ({
             src="/images/tpn/tpn-logo-black-text-no-bg.png"
             alt="The Proper Nest Real Estate"
             className="w-44 dark:hidden sm:w-52"
+            sizes="208px"
             priority={false}
           />
           <Picture
             src="/images/tpn/tpn-logo-white-text-no-bg.png"
             alt="The Proper Nest Real Estate"
             className="hidden w-44 dark:block sm:w-52"
+            sizes="208px"
             priority={false}
           />
         </Link>

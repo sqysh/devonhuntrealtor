@@ -47,12 +47,14 @@ export default function Benefits() {
                 src="/images/benefit-1.png"
                 alt=""
                 className="aspect-4/5 w-full rounded-card object-cover"
+                sizes="(min-width: 768px) 30vw, 50vw"
                 priority={false}
               />
               <Picture
                 src="/images/benefit-2.png"
                 alt=""
                 className="aspect-square w-full rounded-card object-cover"
+                sizes="(min-width: 768px) 30vw, 50vw"
                 priority={false}
               />
             </div>
@@ -62,12 +64,14 @@ export default function Benefits() {
                 src="/images/benefit-3.png"
                 alt=""
                 className="aspect-square w-full rounded-card object-cover"
+                sizes="(min-width: 768px) 30vw, 50vw"
                 priority={false}
               />
               <Picture
                 src="/images/benefit-4.png"
                 alt=""
                 className="aspect-4/5 w-full rounded-card object-cover"
+                sizes="(min-width: 768px) 30vw, 50vw"
                 priority={false}
               />
             </div>

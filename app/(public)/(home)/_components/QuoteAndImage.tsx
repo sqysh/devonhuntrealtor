@@ -82,6 +82,9 @@ export default function QuoteAndImage() {
                 src="/images/devon-02.png"
                 alt="Devon Hunt"
                 className="relative h-auto w-full object-contain"
+                width={700}
+                height={1000}
+                sizes="448px"
                 style={edgeFade}
                 priority={false}
               />

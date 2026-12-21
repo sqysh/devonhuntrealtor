@@ -88,6 +88,9 @@ export default function AboutPage() {
                 src="/images/devon-02.png"
                 alt="Devon Hunt"
                 className="relative z-10 h-auto w-full object-contain"
+                width={700}
+                height={1000}
+                sizes="384px"
                 priority
               />
             </div>

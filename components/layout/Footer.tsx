@@ -80,12 +80,14 @@ const Footer = () => {
               src="/images/tpn/tpn-logo-black-text-no-bg.png"
               alt="The Proper Nest Real Estate"
               className="w-48 dark:hidden sm:w-60"
+              sizes="240px"
               priority={false}
             />
             <Picture
               src="/images/tpn/tpn-logo-white-text-no-bg.png"
               alt="The Proper Nest Real Estate"
               className="hidden w-48 dark:block sm:w-60"
+              sizes="240px"
               priority={false}
             />
           </Link>
