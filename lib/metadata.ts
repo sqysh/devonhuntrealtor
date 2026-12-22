@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-const SITE_URL = "https://www.devonhuntrealtor.com";
+const SITE_URL = "https://www.thedevonhunt.com";
 const NAME = "Devon Hunt";
 const TITLE = "Devon Hunt — North Shore & Massachusetts Realtor\u00AE in Marblehead";
 const DESCRIPTION =

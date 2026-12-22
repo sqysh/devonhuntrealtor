@@ -82,7 +82,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     question: "How do I contact Devon Hunt?",
-    answer: `Call ${DEVON.phoneDisplay}, email ${DEVON.email}, use the contact form at devonhuntrealtor.com/contact, or visit ${office.name} at ${ADDRESS_DISPLAY}.`,
+    answer: `Call ${DEVON.phoneDisplay}, email ${DEVON.email}, use the contact form at thedevonhunt.com/contact, or visit ${office.name} at ${ADDRESS_DISPLAY}.`,
   },
 ];
 

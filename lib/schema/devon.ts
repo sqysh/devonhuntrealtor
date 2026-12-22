@@ -4,7 +4,7 @@
  * address, and phone match exactly everywhere, so the JSON-LD, the
  * footer, and the contact page all read from here.
  */
-export const SITE_URL = "https://www.devonhuntrealtor.com";
+export const SITE_URL = "https://www.thedevonhunt.com";
 
 export const DEVON = {
   id: `${SITE_URL}/#devon-hunt`,

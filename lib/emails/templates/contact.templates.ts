@@ -233,7 +233,7 @@ ${brandLabel("New contact form submission", PINK)}
     </h1>
 
     <p style="margin: 0 0 24px 0; color: ${MUTED}; font-size: 15px; line-height: 1.7;">
-      Submitted via devonhuntrealtor.com${
+      Submitted via thedevonhunt.com${
         submittedAt ? ` on ${esc(submittedAt)}` : ""
       }.
     </p>
@@ -297,7 +297,7 @@ ${row("Best time", contactTime ? esc(contactTime) : null)}
       <p style="margin: 0; color: ${INK}; font-size: 14px; line-height: 1.7;">
         <strong>Reply directly:</strong>
         <a href="mailto:${esc(email)}?subject=${encodeURIComponent(
-          "Re: your enquiry via devonhuntrealtor.com",
+          "Re: your enquiry via thedevonhunt.com",
         )}" style="color: ${PINK_TEXT};">${esc(email)}</a>
       </p>
     </div>`

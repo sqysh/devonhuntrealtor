@@ -7,7 +7,7 @@
  *
  * The key file is public/56899b6c1ca3e20952cc871c04532e57.txt and must be live first.
  */
-const SITE_URL = "https://www.devonhuntrealtor.com";
+const SITE_URL = "https://www.thedevonhunt.com";
 const KEY = "56899b6c1ca3e20952cc871c04532e57";
 
 const sitemap = await (await fetch(`${SITE_URL}/sitemap.xml`)).text();

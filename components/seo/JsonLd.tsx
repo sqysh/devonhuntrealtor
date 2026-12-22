@@ -117,7 +117,11 @@ const schema = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: "Devon Hunt — MA Realtor®",
-      alternateName: ["Devon Hunt Realtor", "devonhuntrealtor.com"],
+      alternateName: [
+        "Devon Hunt Realtor",
+        "thedevonhunt.com",
+        "devonhuntrealtor.com",
+      ],
       url: SITE_URL,
       publisher: { "@id": DEVON.id },
     },

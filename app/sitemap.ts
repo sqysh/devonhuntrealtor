@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { TOWN_PAGES } from "@/app/(public)/[town]/_constants/town-guides.constants";
 
-const BASE_URL = "https://www.devonhuntrealtor.com";
+const BASE_URL = "https://www.thedevonhunt.com";
 
 const routes = [
   { path: "", changeFrequency: "weekly", priority: 1 },

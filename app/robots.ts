@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://www.devonhuntrealtor.com";
+const BASE_URL = "https://www.thedevonhunt.com";
 
 /** app/robots.ts — served at /robots.txt */
 export default function robots(): MetadataRoute.Robots {
