@@ -4,6 +4,9 @@ import "./globals.css";
 import { RootLayoutWrapper } from "./(public)/(home)/root-layout";
 import { siteMetadata, siteViewport } from "@/lib/metadata";
 import JsonLd from "@/components/seo/JsonLd";
+import { GoogleAnalytics } from "@next/third-parties/google";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,6 +28,7 @@ export default function RootLayout({
         <RootLayoutWrapper>{children}</RootLayoutWrapper>
         <JsonLd />
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
