@@ -96,21 +96,23 @@ ${body}
    1. Confirmation — sent to the person who submitted the form
    ──────────────────────────────────────────────────────────────────────── */
 
+// The visitor's message isn't repeated here: the address can be anyone's,
+// so echoing free text would let a stranger send their own words from
+// Devon's domain. The first name is capped for the same reason.
 export const contactConfirmationTemplate = ({
   name,
   inquiryType,
   contactMethod,
-  message,
 }: {
   name?: string | null;
   inquiryType?: string | null;
   contactMethod?: string | null;
-  message?: string | null;
 }): string => {
   const firstName =
     String(name ?? "")
       .trim()
-      .split(/\s+/)[0] || "there";
+      .split(/\s+/)[0]
+      .slice(0, 40) || "there";
 
   return shell({
     title: "Thanks for reaching out",
@@ -138,15 +140,6 @@ ${brandLabel("The Proper Nest Real Estate", PINK)}
 ${row("Inquiry", inquiryType ? esc(inquiryType) : null)}
 ${row("Preferred contact", contactMethod ? esc(contactMethod) : null)}
       </table>
-      ${
-        message
-          ? `<div style="padding: 16px;">
-        <p style="margin: 0; color: ${MUTED}; font-size: 14px; line-height: 1.7;">
-          ${escMultiline(message)}
-        </p>
-      </div>`
-          : ""
-      }
     </div>
 
     <div style="margin-bottom: 40px; padding: 16px; background: ${WELL}; border: 1px solid ${BORDER}; border-left: 3px solid ${PINK};">

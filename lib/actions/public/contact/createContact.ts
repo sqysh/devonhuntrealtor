@@ -32,6 +32,56 @@ export type CreateContactInput = {
 
 export type CreateContactResult = { ok: true } | { ok: false; error: string };
 
+/**
+ * The form's limits only hold in the browser; a script can post anything
+ * to a server action. Every field is cut to a string of a sane length,
+ * and the two dropdowns only keep their real values, so nothing
+ * oversized or invented reaches Devon's inbox or the confirmation email.
+ */
+const LIMITS = {
+  name: 100,
+  email: 254,
+  phone: 30,
+  contactMethod: 10,
+  inquiryType: 10,
+  message: 5000,
+  contactTime: 200,
+  website: 200,
+} as const;
+
+const CONTACT_METHODS = ["email", "phone", "text"];
+const INQUIRY_TYPES = ["buying", "selling", "renting", "general"];
+
+/** One plain address: no commas, spaces, or angle brackets. */
+const SINGLE_EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+
+function normalizeContact(raw: unknown): CreateContactInput {
+  const source = (raw && typeof raw === "object" ? raw : {}) as Record<
+    string,
+    unknown
+  >;
+  const clean = (key: keyof typeof LIMITS) => {
+    const value = source[key];
+    if (typeof value !== "string") return undefined;
+    return value.trim().slice(0, LIMITS[key]) || undefined;
+  };
+  const pick = (key: keyof typeof LIMITS, allowed: string[]) => {
+    const value = clean(key);
+    return value && allowed.includes(value) ? value : undefined;
+  };
+
+  return {
+    name: clean("name"),
+    email: clean("email"),
+    phone: clean("phone"),
+    contactMethod: pick("contactMethod", CONTACT_METHODS),
+    inquiryType: pick("inquiryType", INQUIRY_TYPES),
+    message: clean("message"),
+    contactTime: clean("contactTime"),
+    website: clean("website"),
+  };
+}
+
 const formatSubmittedAt = (date: Date) =>
   date.toLocaleString("en-US", {
     month: "short",
@@ -71,9 +121,13 @@ async function checkBot(req: RequestDetails) {
  * act on, rather than a confirmation for a message nobody received.
  */
 export async function createContact(
-  input: CreateContactInput,
+  raw: CreateContactInput,
 ): Promise<CreateContactResult> {
   const req = await getRequestDetails();
+  const input = normalizeContact(raw);
+  // Only a single valid address gets replies or a confirmation email.
+  const replyEmail =
+    input.email && SINGLE_EMAIL.test(input.email) ? input.email : undefined;
 
   try {
     const verdict = checkSubmission(input);
@@ -107,7 +161,7 @@ export async function createContact(
 
     const notification = await sendEmail({
       to: NOTIFY_ADDRESS,
-      replyTo: input.email,
+      replyTo: replyEmail,
       subject: `${flagged ? "Possible spam: " : ""}New enquiry — ${name}${
         input.inquiryType ? ` (${input.inquiryType})` : ""
       }`,
@@ -165,7 +219,7 @@ export async function createContact(
     // Confirm only to real-looking submissions, so a flagged address
     // (often someone else's, or a text gateway) isn't mailed. This runs
     // after the response; the visitor doesn't need to wait on it.
-    const email = input.email;
+    const email = replyEmail;
     if (email && !flagged) {
       after(async () => {
         const confirmation = await sendEmail({
@@ -175,7 +229,6 @@ export async function createContact(
             name: input.name,
             inquiryType: input.inquiryType,
             contactMethod: input.contactMethod,
-            message: input.message,
           }),
         });
 
