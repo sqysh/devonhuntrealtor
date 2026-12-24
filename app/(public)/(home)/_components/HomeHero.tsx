@@ -76,7 +76,11 @@ export default function HomeHero() {
       // phone in landscape) grows the hero instead of being clipped.
       className="relative isolate flex min-h-[calc(100svh-4.5rem)] w-full flex-col overflow-hidden py-16 short:py-8"
     >
-      {/* The still paints with the HTML, before the video can play, so
+      {/* Aerial of a North Shore harbor (likely Newburyport) by James Hamar
+          on Pexels, free license with no credit required. The still is its
+          first frame, so the video fades in without a jump.
+
+          The still paints with the HTML, before the video can play, so
           the hero isn't blank while it loads. It's the page's largest
           paint, so it's preloaded; the video fades in over it. */}
       <Picture
