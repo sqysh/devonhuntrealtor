@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/areas",
   title: "Areas Served in Massachusetts",
   description:
-    "Devon Hunt works with buyers and sellers all over Massachusetts, most often in Marblehead, Framingham, Natick, Taunton, and across the North Shore, Cape Ann, and the Merrimack Valley.",
+    "Devon Hunt works with buyers and sellers all over Massachusetts, most often in Marblehead and across the North Shore, Cape Ann, the Merrimack Valley, and the cities just north of Boston.",
 });
 
 export default function Areas() {
@@ -31,8 +31,8 @@ export default function Areas() {
         </h1>
 
         <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-          Based in Marblehead and working all over Massachusetts, from the North
-          Shore to MetroWest and Taunton.
+          Based in Marblehead, working across the North Shore and anywhere else
+          in Massachusetts.
         </p>
       </header>
 

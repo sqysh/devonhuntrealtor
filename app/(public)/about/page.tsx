@@ -10,19 +10,16 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "About",
   description:
-    "Meet Devon Hunt, a Marblehead-based Realtor\u00AE and Accredited Buyer's Representative (ABR\u00AE) with The Proper Nest Real Estate, serving 150+ clients across Massachusetts since 2020.",
+    "Meet Devon Hunt, a Marblehead-based Realtor\u00AE with The Proper Nest Real Estate, serving 150+ clients across Massachusetts since 2020.",
 });
 
 const atAGlance = [
-  {
-    label: "Designation",
-    value: "Accredited Buyer's Representative (ABR\u00AE)",
-  },
   { label: "Licensed", value: "Massachusetts" },
   { label: "License number", value: DEVON.license },
   { label: "Brokerage", value: "The Proper Nest Real Estate" },
   { label: "Based in", value: "Marblehead, MA" },
   { label: "Practicing since", value: "2020" },
+  { label: "Before real estate", value: "15+ years in restaurants" },
   { label: "Clients served", value: "150+" },
   { label: "Off the clock", value: "Drummer" },
 ];
@@ -104,18 +101,21 @@ export default function AboutPage() {
                 learn that the job is mostly listening.
               </p>
               <p>
-                Since 2020 I&rsquo;ve helped more than 150 people buy, sell, and
-                rent around Massachusetts. First-time buyers, families
-                who&rsquo;ve outgrown their place, investors, and plenty of
-                people who just wanted someone to tell them honestly whether a
-                house was worth it.
+                I came to real estate in 2020 after more than 15 years in
+                restaurants. I hired a coach, took every suggestion my mentors
+                gave me, and since then I&rsquo;ve helped more than 150 people
+                buy, sell, and rent around Massachusetts. First-time buyers,
+                families who&rsquo;ve outgrown their place, investors, and
+                plenty of people who just wanted someone to tell them honestly
+                whether a house was worth it.
               </p>
               <p>
                 I&rsquo;m based in Marblehead and I know the North Shore, partly
                 from working here and partly from years of hauling a kit into
-                clubs up and down the coast. But I work all over the state, and
-                a lot of my clients are in Framingham, Natick, and Taunton.
-                Wherever you are in Massachusetts, I&rsquo;ll come to you.
+                clubs up and down the coast. Most of my clients are here, from
+                Swampscott and Salem to Melrose and Stoneham, but I&rsquo;ve
+                closed deals from Foxboro to Fitchburg too. Wherever you are in
+                Massachusetts, I&rsquo;ll come to you.
               </p>
             </div>
             <dl className="mt-12 border-b border-border">

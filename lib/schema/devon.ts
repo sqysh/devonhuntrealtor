@@ -9,7 +9,7 @@ export const SITE_URL = "https://www.thedevonhunt.com";
 export const DEVON = {
   id: `${SITE_URL}/#devon-hunt`,
   name: "Devon Hunt",
-  jobTitle: "Realtor®, Accredited Buyer's Representative (ABR®)",
+  jobTitle: "Realtor®",
   phone: "+1-978-818-5303",
   phoneDisplay: "+1 (978) 818 5303",
   phoneHref: "tel:+19788185303",
@@ -71,10 +71,6 @@ export const PROFILE_LINKS = [
   {
     label: "Realtor.com",
     url: "https://www.realtor.com/realestateagents/610cd8c0b29a2300120b3425",
-  },
-  {
-    label: "Homes.com",
-    url: "https://www.homes.com/real-estate-agents/devon-hatch/e32r88p/",
   },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/dhuntma" },
   { label: "Facebook", url: SOCIAL_PROFILES.facebook },

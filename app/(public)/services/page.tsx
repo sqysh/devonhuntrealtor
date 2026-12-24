@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/services",
   title: "Buying, Selling & Renting in Massachusetts",
   description:
-    "Devon Hunt helps clients buy, sell, and rent homes across Massachusetts, from Marblehead and the North Shore to Framingham, Natick, and Taunton, with ABR\u00AE-certified buyer representation.",
+    "Devon Hunt helps clients buy, sell, and rent homes on the North Shore of Boston and across Massachusetts, from Marblehead, Swampscott, and Salem to Lynn, Peabody, and Melrose.",
 });
 
 // One Service node per section, each pointing back at the agent node in

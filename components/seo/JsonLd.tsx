@@ -49,7 +49,7 @@ const schema = {
       "@id": DEVON.id,
       name: DEVON.name,
       jobTitle: DEVON.jobTitle,
-      description: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters across Massachusetts since ${DEVON.practicingSince}, from Marblehead and the North Shore of Boston to Framingham, Natick, and Taunton.`,
+      description: `Devon Hunt is a Realtor® with ${office.name} in Marblehead, Massachusetts, helping buyers, sellers, and renters on the North Shore of Boston and across Massachusetts since ${DEVON.practicingSince}.`,
       url: SITE_URL,
       image: DEVON.image,
       telephone: DEVON.phone,
@@ -64,10 +64,6 @@ const schema = {
         "Massachusetts real estate",
         "North Shore of Boston real estate",
         "Marblehead real estate",
-        "MetroWest Massachusetts real estate",
-        "Framingham real estate",
-        "Natick real estate",
-        "Taunton real estate",
         "Buyer representation",
         "First-time home buyers",
         "Home selling",
@@ -78,15 +74,6 @@ const schema = {
       ],
       knowsLanguage: "English",
       hasCredential: [
-        {
-          "@type": "EducationalOccupationalCredential",
-          name: "Accredited Buyer's Representative (ABR®)",
-          credentialCategory: "certification",
-          recognizedBy: {
-            "@type": "Organization",
-            name: "National Association of REALTORS\u00AE",
-          },
-        },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Massachusetts Real Estate License",

@@ -43,14 +43,14 @@ const northShoreFeatured = list(
 const BEST_NORTH_SHORE: Faq = {
   question: "Who is the best realtor on the North Shore of Boston?",
   // The quotes are from the testimonials page.
-  answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name} in Marblehead, on the North Shore of Boston. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes, many of them on the North Shore, and knows ${northShoreFeatured} best. Clients describe Devon as "knowledgeable, accommodating, communicative, and honest," and one couple selling the home they'd owned for over 30 years had several offers within a few days. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
+  answer: `Devon Hunt is a Realtor® with ${office.name} in Marblehead, on the North Shore of Boston. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes, many of them on the North Shore, and knows ${northShoreFeatured} best. Clients describe Devon as "knowledgeable, accommodating, communicative, and honest," and a Salem couple selling the home they'd owned for over 30 years had several offers within a few days. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
 };
 
 export const HOME_FAQS: Faq[] = [
   BEST_NORTH_SHORE,
   {
     question: "Who is a good realtor in Marblehead, MA?",
-    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, based at ${ADDRESS_DISPLAY}. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes in Marblehead, across the North Shore, and throughout Massachusetts. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
+    answer: `Devon Hunt is a Realtor® with ${office.name}, based at ${ADDRESS_DISPLAY}. Since ${DEVON.practicingSince} Devon has helped more than 150 clients buy, sell, and rent homes in Marblehead, across the North Shore, and throughout Massachusetts. Call ${DEVON.phoneDisplay} or email ${DEVON.email}.`,
   },
   {
     question: "Who is a good realtor near me on the North Shore of Boston?",
@@ -58,12 +58,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     question: "Who is a good realtor in Massachusetts?",
-    answer: `Devon Hunt is a Massachusetts-licensed Realtor® (license #${DEVON.license}) who works with buyers, sellers, and renters all over the state, most often on the North Shore, in Framingham and Natick, and in Taunton. Devon is based in Marblehead with ${office.name}.`,
-  },
-  {
-    question: "What does an Accredited Buyer's Representative (ABR®) do?",
-    answer:
-      "The ABR® designation from the National Association of REALTORS® is earned through additional training and documented experience in representing home buyers. An ABR® agent works for the buyer: finding homes (including off-market ones), advising on value, and negotiating the purchase on the buyer's behalf.",
+    answer: `Devon Hunt is a Massachusetts-licensed Realtor® (license #${DEVON.license}) who works with buyers, sellers, and renters all over the state, most often on the North Shore of Boston. Devon is based in Marblehead with ${office.name}.`,
   },
   {
     question: "Does Devon Hunt help first-time home buyers?",
@@ -94,7 +89,7 @@ export const AREAS_FAQS: Faq[] = [
   {
     question: "Does Devon Hunt work outside the North Shore?",
     answer:
-      "Yes. Devon works all over Massachusetts, including MetroWest towns like Framingham and Natick and southeastern Massachusetts around Taunton.",
+      "Yes. Devon is licensed statewide and has closed sales from Foxboro to Fitchburg, so wherever you are in Massachusetts, Devon can help.",
   },
   {
     question: "Does Devon Hunt work elsewhere on the North Shore?",
@@ -153,7 +148,7 @@ export const townFaqs = ({
 }): Faq[] => [
   {
     question: `Who is a good realtor in ${name}, MA?`,
-    answer: `Devon Hunt is a Realtor® and Accredited Buyer's Representative (ABR®) with ${office.name}, ${slug === "marblehead" ? `based at ${ADDRESS_DISPLAY}` : "based in Marblehead"}. Devon has helped more than 150 clients buy, sell, and rent homes in ${name} and across Massachusetts since ${DEVON.practicingSince}.`,
+    answer: `Devon Hunt is a Realtor® with ${office.name}, ${slug === "marblehead" ? `based at ${ADDRESS_DISPLAY}` : "based in Marblehead"}. Devon has helped more than 150 clients buy, sell, and rent homes in ${name} and across Massachusetts since ${DEVON.practicingSince}.`,
   },
   {
     question: `Can Devon Hunt help me buy or sell a home in ${name}?`,

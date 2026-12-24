@@ -1,10 +1,4 @@
-export type Region =
-  | "north-shore"
-  | "cape-ann"
-  | "merrimack"
-  | "inner-boston"
-  | "metrowest"
-  | "southeastern";
+export type Region = "north-shore" | "cape-ann" | "merrimack" | "inner-boston";
 
 export type Town = {
   slug: string;
@@ -21,8 +15,6 @@ export const regionLabels: Record<Region, string> = {
   "cape-ann": "Cape Ann",
   merrimack: "Merrimack Valley",
   "inner-boston": "Inner Boston",
-  metrowest: "MetroWest",
-  southeastern: "Southeastern Massachusetts",
 };
 
 /** Order the region lists render in. */
@@ -31,8 +23,6 @@ export const regionOrder: Region[] = [
   "cape-ann",
   "merrimack",
   "inner-boston",
-  "metrowest",
-  "southeastern",
 ];
 
 const towns: Town[] = [
@@ -44,30 +34,6 @@ const towns: Town[] = [
     featured: true,
     blurb:
       "Home base. Winding colonial streets, a working harbor, and a market where knowing the difference between two streets can mean six figures.",
-  },
-  {
-    slug: "framingham",
-    name: "Framingham",
-    region: "metrowest",
-    featured: true,
-    blurb:
-      "MetroWest's largest city, with a train downtown, postwar neighborhoods, and more house for the money than the towns closer to Boston.",
-  },
-  {
-    slug: "natick",
-    name: "Natick",
-    region: "metrowest",
-    featured: true,
-    blurb:
-      "A walkable town center and a train to Back Bay, with homes that range from Victorians to new construction.",
-  },
-  {
-    slug: "taunton",
-    name: "Taunton",
-    region: "southeastern",
-    featured: true,
-    blurb:
-      "The Silver City, where single-families and multifamilies still come in under Boston-area prices, now with a train to South Station.",
   },
   {
     slug: "swampscott",

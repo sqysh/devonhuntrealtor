@@ -4,7 +4,7 @@ const SITE_URL = "https://www.thedevonhunt.com";
 const NAME = "Devon Hunt";
 const TITLE = "Devon Hunt — North Shore & Massachusetts Realtor\u00AE in Marblehead";
 const DESCRIPTION =
-  "Devon Hunt, Accredited Buyer's Representative with The Proper Nest Real Estate. Helping buyers, sellers, and renters on the North Shore of Boston and across Massachusetts since 2020.";
+  "Devon Hunt, Realtor\u00AE with The Proper Nest Real Estate in Marblehead. Helping buyers, sellers, and renters on the North Shore of Boston and across Massachusetts since 2020.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
