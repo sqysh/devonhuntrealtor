@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import Picture from "@/components/_shared/Picture";
 import ContactMeBtn from "@/components/_shared/ContactMeBtn";
 import { TESTIMONIALS } from "./_constants/testimonials.constants";
+import { ALSO_CLOSED_IN, SALES } from "./_constants/sales.constants";
 import { REVIEW_PROFILES } from "@/lib/schema/devon";
 
 export const metadata: Metadata = pageMetadata({
@@ -99,7 +100,7 @@ export default function Testimonials() {
                         {testimonial.name}
                       </p>
                       <p className="truncate text-sm text-subtle-foreground">
-                        {testimonial.type}
+                        {testimonial.type} &middot; {testimonial.town}
                       </p>
                     </div>
                   </figcaption>
@@ -108,6 +109,40 @@ export default function Testimonials() {
             );
           })}
         </ul>
+      </section>
+
+      <section
+        aria-labelledby="testimonials-sales"
+        className="shell mb-16 md:mb-20"
+      >
+        <div className="border-t border-border pt-10">
+          <h2
+            id="testimonials-sales"
+            className="text-xl font-medium uppercase leading-tight tracking-tight text-foreground md:text-2xl"
+          >
+            Recent sales
+          </h2>
+          <ul className="mt-6 border-b border-border">
+            {SALES.map((sale) => (
+              <li
+                key={`${sale.town}-${sale.home}-${sale.year}`}
+                className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-t border-border py-4 sm:grid-cols-[10rem_1fr_auto]"
+              >
+                <span className="font-medium text-foreground">{sale.town}</span>
+                <span className="col-span-2 row-start-2 text-sm text-muted-foreground sm:col-span-1 sm:row-start-auto sm:text-base">
+                  {sale.home} &middot; {sale.side}
+                </span>
+                <span className="text-sm tabular-nums text-subtle-foreground sm:text-base">
+                  {sale.year}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+            I&rsquo;ve also closed in {ALSO_CLOSED_IN.slice(0, -1).join(", ")},
+            and {ALSO_CLOSED_IN.at(-1)}.
+          </p>
+        </div>
       </section>
 
       <section
