@@ -11,7 +11,7 @@ import {
   usePrefersReducedMotion,
   useSnowstorm,
 } from "@/lib/sqysh/ambient";
-import { sendFeatureRequest } from "@/lib/actions/public/sqysh/sendFeatureRequest";
+import { sendWebsiteInquiry } from "@/lib/actions/public/sqysh/sendWebsiteInquiry";
 import { DEVON } from "@/lib/schema/devon";
 import { SqyshIcon } from "./SqyshIcons";
 import { focusRing, sqyshField, sqyshOption } from "./styles";
@@ -65,11 +65,11 @@ export function SqyshMenu({ onShow }: { onShow: (view: SqyshView) => void }) {
       <motion.button
         variants={moves.item}
         type="button"
-        onClick={() => onShow("feature")}
+        onClick={() => onShow("website")}
         className={sqyshOption}
       >
-        <SqyshIcon name="idea" className="size-4 shrink-0 text-accent" />
-        {menu.feature}
+        <SqyshIcon name="devices" className="size-4 shrink-0 text-accent" />
+        {menu.website}
       </motion.button>
       <motion.button
         variants={moves.item}
@@ -119,8 +119,11 @@ export function SqyshContact({ onLeave }: { onLeave: () => void }) {
   );
 }
 
-/** A feature request for the studio. The email is optional. */
-export function SqyshFeatureForm({ onSent }: { onSent: () => void }) {
+/**
+ * A website inquiry for the studio: a new site or a refresh. The email is
+ * required, since an inquiry is no use without a way to answer it.
+ */
+export function SqyshWebsiteForm({ onSent }: { onSent: () => void }) {
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -135,10 +138,11 @@ export function SqyshFeatureForm({ onSent }: { onSent: () => void }) {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!message.trim()) return setError(SQYSH.errors.message);
+    if (!email.trim()) return setError(SQYSH.errors.emailNeeded);
     setError("");
     setSending(true);
     try {
-      const result = await sendFeatureRequest({
+      const result = await sendWebsiteInquiry({
         message,
         email,
         website: trap.current?.value,
@@ -180,7 +184,7 @@ export function SqyshFeatureForm({ onSent }: { onSent: () => void }) {
       </label>
       <motion.div variants={moves.item}>
         <label htmlFor="sqysh-message" className="sr-only">
-          {SQYSH.speech.feature}
+          {SQYSH.speech.website}
         </label>
         <textarea
           id="sqysh-message"
@@ -193,7 +197,7 @@ export function SqyshFeatureForm({ onSent }: { onSent: () => void }) {
       </motion.div>
       <motion.div variants={moves.item} className="space-y-1">
         <label htmlFor="sqysh-email" className="block text-xs text-muted">
-          {copy.emailOptional}
+          {copy.emailRequired}
         </label>
         <input
           id="sqysh-email"
@@ -222,7 +226,7 @@ export function SqyshFeatureForm({ onSent }: { onSent: () => void }) {
       <motion.button
         variants={moves.item}
         type="submit"
-        disabled={sending || !message.trim()}
+        disabled={sending || !message.trim() || !email.trim()}
         className={`inline-flex w-full items-center justify-center gap-2 bg-accent px-4 py-2.5 text-[10px] font-semibold uppercase tracking-label text-accent-contrast hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
       >
         <SqyshIcon

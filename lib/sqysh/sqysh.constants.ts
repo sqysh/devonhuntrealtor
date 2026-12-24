@@ -32,8 +32,8 @@ export const SQYSH = {
 
   speech: {
     menu: "Hi, I’m Sqysh! I built this site for Devon. What can I do for you?",
-    feature:
-      "Ooh, ideas! What would you love this site to do? It comes straight to me.",
+    website:
+      "I build websites like this one for realtors and small businesses, and refresh old ones. Tell me a little about yours!",
     contact:
       "Devon’s the one to talk to about buying, selling or renting. Call or text him, or send a message.",
     sent: "Thank you! That came straight to me.",
@@ -44,7 +44,7 @@ export const SQYSH = {
     playMotion: "Start the motion",
     startStorm: "Start a snowstorm",
     stopStorm: "Stop the snowstorm",
-    feature: "Request a feature",
+    website: "Need a website?",
     contact: "Contact Devon",
   },
 
@@ -56,7 +56,7 @@ export const SQYSH = {
   },
 
   copy: {
-    emailOptional: "Your email, if you’d like a reply (optional)",
+    emailRequired: "Your email, so I can get back to you",
     send: "Send to Sqysh",
     sending: "Sending",
     again: "Back to start",
@@ -68,6 +68,7 @@ export const SQYSH = {
   errors: {
     message: "Write a message first",
     email: "Please enter a valid email address",
+    emailNeeded: "Add your email so I can get back to you",
     offline: "That didn’t send. Please check your connection and try again.",
   },
 
@@ -116,4 +117,4 @@ export const SQYSH = {
   storm: { flakes: 70 },
 } as const;
 
-export type SqyshView = "menu" | "feature" | "contact" | "sent";
+export type SqyshView = "menu" | "website" | "contact" | "sent";

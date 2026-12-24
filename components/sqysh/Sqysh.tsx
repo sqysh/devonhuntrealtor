@@ -12,7 +12,7 @@ import { Snowstorm } from "./Snowstorm";
 /**
  * Sqysh, dressed as the yeti, pinned to the bottom-left corner on every
  * page. Tap him and his iced-over menu opens above him: stop the page's
- * motion, start a snowstorm, request a feature, or contact Devon.
+ * motion, start a snowstorm, ask about a website, or contact Devon.
  */
 export function Sqysh() {
   const { root, ...widget } = useSqyshWidget();

@@ -7,7 +7,7 @@ import type { SqyshWidget } from "@/lib/sqysh/useSqyshWidget";
 import { SqyshIcon } from "./SqyshIcons";
 import {
   SqyshContact,
-  SqyshFeatureForm,
+  SqyshWebsiteForm,
   SqyshMenu,
   SqyshSent,
 } from "./SqyshViews";
@@ -15,7 +15,7 @@ import { focusRing, sqyshEyebrow } from "./styles";
 
 const TITLES = {
   menu: SQYSH.name,
-  feature: SQYSH.menu.feature,
+  website: SQYSH.menu.website,
   contact: SQYSH.menu.contact,
   sent: SQYSH.name,
 } as const;
@@ -76,7 +76,7 @@ export function SqyshPanel({ widget }: { widget: SqyshWidget }) {
 
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
-          {(view === "feature" || view === "contact") && (
+          {(view === "website" || view === "contact") && (
             <button
               type="button"
               onClick={widget.back}
@@ -117,8 +117,8 @@ export function SqyshPanel({ widget }: { widget: SqyshWidget }) {
           )}
         </p>
         {done && view === "menu" && <SqyshMenu onShow={widget.show} />}
-        {done && view === "feature" && (
-          <SqyshFeatureForm onSent={() => widget.show("sent")} />
+        {done && view === "website" && (
+          <SqyshWebsiteForm onSent={() => widget.show("sent")} />
         )}
         {done && view === "contact" && <SqyshContact onLeave={widget.close} />}
         {done && view === "sent" && <SqyshSent onBack={widget.back} />}

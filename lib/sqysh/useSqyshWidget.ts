@@ -3,7 +3,7 @@ import { SQYSH, type SqyshView } from "./sqysh.constants";
 import { usePrefersReducedMotion } from "./ambient";
 import { useTypewriter, type SqyshMessage } from "./useTypewriter";
 
-const VIEWS: SqyshView[] = ["menu", "feature", "contact", "sent"];
+const VIEWS: SqyshView[] = ["menu", "website", "contact", "sent"];
 
 /**
  * Sqysh's menu: open or closed, which screen it is on, and what he says
@@ -29,9 +29,9 @@ export function useSqyshWidget() {
 
   const close = useCallback(() => {
     setOpen(false);
-    // Back to the start next time, but keep a half-written request in
+    // Back to the start next time, but keep a half-written inquiry in
     // case it was closed by mistake
-    setView((current) => (current === "feature" ? current : "menu"));
+    setView((current) => (current === "website" ? current : "menu"));
   }, []);
 
   // Escape, or a tap anywhere outside him and his menu, puts it away.

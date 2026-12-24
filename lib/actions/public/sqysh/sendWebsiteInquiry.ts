@@ -5,7 +5,7 @@ import { sendEmail } from "@/lib/emails/resend";
 import { getRequestDetails } from "@/lib/utils/_log.server.utils";
 import { logInfo, logWarn } from "@/lib/actions/log/createLog";
 
-export type FeatureRequestResult = { ok: true } | { ok: false; error: string };
+export type WebsiteInquiryResult = { ok: true } | { ok: false; error: string };
 
 const TO = "greg@sqysh.com";
 const LIMITS = { message: 3000, email: 254 };
@@ -46,23 +46,26 @@ const esc = (value: string) =>
     .replace(/'/g, "&#39;");
 
 /**
- * A feature request from Sqysh's menu, emailed to Greg at the studio. Bots
+ * A website inquiry (a new site or a refresh) from Sqysh's menu, emailed
+ * to Greg at the studio. The email is required, so Greg can answer. Bots
  * (the hidden field, an instant submit, or a BotID verdict) are told it
  * worked and nothing is sent.
  */
-export async function sendFeatureRequest(raw: {
+export async function sendWebsiteInquiry(raw: {
   message?: unknown;
   email?: unknown;
   website?: unknown;
   openedAt?: unknown;
-}): Promise<FeatureRequestResult> {
+}): Promise<WebsiteInquiryResult> {
   const text = (value: unknown, max: number) =>
     typeof value === "string" ? value.trim().slice(0, max) : "";
   const message = text(raw.message, LIMITS.message);
   const email = text(raw.email, LIMITS.email).toLowerCase();
 
   if (!message) return { ok: false, error: "Write a message first" };
-  if (email && !SINGLE_EMAIL.test(email))
+  if (!email)
+    return { ok: false, error: "Add your email so I can get back to you" };
+  if (!SINGLE_EMAIL.test(email))
     return { ok: false, error: "Please enter a valid email address" };
 
   const now = Date.now();
@@ -84,16 +87,16 @@ export async function sendFeatureRequest(raw: {
 
   const sent = await sendEmail({
     to: TO,
-    replyTo: email || undefined,
-    subject: "Feature request for thedevonhunt.com",
+    replyTo: email,
+    subject: "Website inquiry from thedevonhunt.com",
     html: `<p style="font-family: sans-serif; font-size: 15px; line-height: 1.6;">${esc(message).replace(/\r?\n/g, "<br />")}</p>
-<p style="font-family: sans-serif; font-size: 13px; color: #555;">From: ${email ? esc(email) : "no email given"}<br />Sent from Sqysh's menu on thedevonhunt.com</p>`,
+<p style="font-family: sans-serif; font-size: 13px; color: #555;">From: ${esc(email)}<br />Sent from Sqysh's menu on thedevonhunt.com</p>`,
   });
 
   if (!sent.ok) {
     logWarn({
-      event: "sqysh.feature.failed",
-      message: `Feature request email failed: ${sent.error}`,
+      event: "sqysh.website.failed",
+      message: `Website inquiry email failed: ${sent.error}`,
       actor: email || "anonymous",
       request: req,
     });
@@ -101,8 +104,8 @@ export async function sendFeatureRequest(raw: {
   }
 
   logInfo({
-    event: "sqysh.feature.sent",
-    message: "Feature request sent from Sqysh's menu",
+    event: "sqysh.website.sent",
+    message: "Website inquiry sent from Sqysh's menu",
     actor: email || "anonymous",
     request: req,
   });
