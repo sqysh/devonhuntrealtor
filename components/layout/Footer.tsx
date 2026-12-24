@@ -27,7 +27,7 @@ const EMAIL = DEVON.email;
 const ADDRESS = ADDRESS_DISPLAY;
 
 const SQYSH_HREF =
-  "https://www.sqysh.com/?utm_source=devonhuntrealtor&utm_medium=referral&utm_campaign=client_footer&utm_content=text_link";
+  "https://www.sqysh.com/?utm_source=thedevonhunt&utm_medium=referral&utm_campaign=client_footer&utm_content=text_link";
 
 const contactLink =
   "inline-flex min-h-11 items-center gap-2.5 rounded-control text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";

@@ -8,7 +8,7 @@ import { DEVON } from "@/lib/schema/devon";
  */
 export const SQYSH = {
   name: "Sqysh",
-  url: "https://www.sqysh.com/?utm_source=devonhuntrealtor&utm_medium=referral&utm_campaign=sqysh_widget",
+  url: "https://www.sqysh.com/?utm_source=thedevonhunt&utm_medium=referral&utm_campaign=sqysh_widget",
   labels: {
     open: "Menu from Sqysh",
     close: "Close Sqysh",
