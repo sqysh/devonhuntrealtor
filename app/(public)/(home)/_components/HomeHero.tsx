@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import Picture from "@/components/_shared/Picture";
+import { useMotionPaused } from "@/lib/sqysh/ambient";
 import { container, drawRule, rise } from "@/lib/constants/motion.constants";
 
 export default function HomeHero() {
@@ -57,6 +58,20 @@ export default function HomeHero() {
     video.pause();
     setIsPlaying(false);
   }, [reduceMotion]);
+
+  // "Stop the motion" in Sqysh's menu pauses the video too, and starting
+  // it again plays it (unless the OS asks for reduced motion).
+  const motionPaused = useMotionPaused();
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (motionPaused) {
+      video.pause();
+    } else if (!reduceMotion) {
+      video.play().catch(() => setIsPlaying(false));
+    }
+  }, [motionPaused, reduceMotion]);
 
   const togglePlayback = () => {
     const video = videoRef.current;

@@ -167,6 +167,17 @@
   --color-danger: var(--danger);
   --color-danger-subtle: var(--danger-subtle);
 
+  /* Sqysh's iced menu. These resolve only inside .sqysh-ice, which
+     sets them; the storm color is global. */
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-ice: var(--ice);
+  --color-ice-deep: var(--ice-deep);
+  --color-frost: var(--frost);
+  --color-storm: var(--storm);
+  --tracking-label: 0.24em;
+
   /* Raw ramp, for the rare case a semantic token doesn't fit */
   --color-brand-50: var(--pink-50);
   --color-brand-100: var(--pink-100);
@@ -302,4 +313,63 @@
     height: 2px;
     background-color: var(--rule);
   }
+}
+
+/* ============================================================
+   5. SQYSH — the yeti's iced menu and snowstorm (components/sqysh),
+   ported from zosiavanmeter.
+   ============================================================ */
+
+/* The menu keeps its frost palette in either mode. Redefining the
+   site's tokens here colors everything inside it. */
+.sqysh-ice {
+  --surface: #eef7fc;
+  --background: #f8fcfe;
+  --foreground: #12304a;
+  --muted: #47667d;
+  --border: #bfdcee;
+  --accent: #1c6aa3;
+  --accent-contrast: #ffffff;
+  --ring: #1c6aa3;
+  --danger: #b42318;
+  --frost: rgba(255, 255, 255, 0.85);
+  --ice: #cfeafa;
+  --ice-deep: #7cc0ea;
+}
+
+/* Snowstorm flakes: frost blue on light pages, white on dark ones */
+:root {
+  --storm: #8cc4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --storm: #f4f8fc;
+  }
+}
+
+@theme {
+  --animate-snowfall: snowfall var(--fall, 7s) linear infinite;
+
+  @keyframes snowfall {
+    from {
+      transform: translate(0, -12px) rotate(0deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.8;
+    }
+    88% {
+      opacity: 0.8;
+    }
+    to {
+      transform: translate(var(--drift, 12px), var(--fall-to, 420px))
+        rotate(180deg);
+      opacity: 0;
+    }
+  }
+}
+
+/* "Stop the motion" in Sqysh's menu freezes every falling flake */
+[data-motion-paused] .animate-snowfall {
+  animation-play-state: paused;
 }
